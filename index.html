@@ -226,7 +226,11 @@ const cyrb53 = (str, seed = 7) => {
 const RANKS = ['Redaktør på prøve','Redaktørvikar','Juniorredaktør','Redaktør','Vaktredaktør','Nyhetsredaktør','Kulturredaktør','Sportsredaktør','Debattredaktør','Politisk redaktør','Utenriksredaktør','Visesjefredaktør','Sjefredaktør'];
 const PASS_HEADS = [
   'Lokal redaktør redder kommaet','Feilfri forside for flink redaktør','Stort tegnsettingstalent funnet på kysten',
-  'Utgiveren smilte, et sjeldent syn!','Utgaven gikk i trykken uten trøbbel','Skjerpet redaktør skriver seg oppover'
+  'Utgiveren smilte, et sjeldent syn!','Utgaven gikk i trykken uten trøbbel','Skjerpet redaktør skriver seg oppover',
+  'Redaktør får lønnsøkning: ett komma ekstra','Politiet bekrefter at kommaet er funnet','Leserne mistenker at noen har lest korrektur'
+];
+const FAIL_HEADS = [
+  'Tre feil, og pressa står stille','Tre feil. Trykkeriet vurderer å ansette en papegøye','Tre feil. Korrekturleseren ringte og lo'
 ];
 
 /* ============================================================
@@ -585,7 +589,7 @@ function startLearnA(){
     '<div class="kicker">Gjennomgang</div><h2 class="hl">Ett komma kan redde Ola</h2>' +
     '<div class="box"><div class="ex ok"><span class="mk">✓</span><span>La oss spise<b>,</b> Ola!</span></div>' +
     '<div class="ex no"><span class="mk">✗</span><span>La oss spise Ola!</span></div></div>' +
-    '<p class="measure">Komma hjelper den som leser. Først går vi gjennom reglene, så får du jobben som redaktør.</p>',
+    '<p class="measure">Komma er avisas minste ansatte og den som får mest skyld. Først går vi gjennom reglene, så får du jobben som redaktør. Lønn: ett komma i måneden.</p>',
     '<div class="kicker">Gjennomgang</div><h2 class="hl">Slik fungerer jobben</h2>' +
     '<div class="box"><ul><li><b>Klikk i luken</b> etter et ord for å sette komma.</li>' +
     '<li>Trykk <b>«Send til trykken»</b> når du er ferdig.</li>' +
@@ -693,16 +697,18 @@ function renderFront(){
   s.innerHTML = '';
   s.appendChild(el('div','kicker','Ekstranummer · Nyhet fra redaksjonen'));
   s.appendChild(el('h2','hl','Alle kommaene er borte!'));
-  s.appendChild(el('p','ingress measure','Korrekturleseren stakk av i natt, og tok kommaene med seg. Nå mangler Kysttidende en redaktør. Det er deg.'));
-  s.appendChild(el('p','measure','Trykkpressa går snart. Du skal sette komma der de hører hjemme og skrive sammen det som hører sammen. Hvor mange utgaver rekker du?'));
+  s.appendChild(el('p','ingress measure','Korrekturleseren vår stakk av i natt og tok kommaene med seg. Nå mangler Kysttidende en redaktør. Gratulerer med ny jobb!'));
+  s.appendChild(el('p','measure','Du må sette komma der de hører hjemme og skrive sammen det som hører sammen før trykkpressa går. Hvor mange utgaver rekker du?'));
 
   const poster = el('div','poster');
-  poster.innerHTML = COMMA_SVG + '<div><h3>Etterlyst</h3><p>Ett komma, ca. 3 mm. Mistenkt for å ha tatt med seg <i>alle</i> kommaene. Sist sett løpende mot Bodø.</p></div>';
+  poster.innerHTML = COMMA_SVG + '<div><h3>Etterlyst</h3><p>Ett komma, ca. 3 mm. Mistenkt for å ha tatt med seg <i>alle</i> kommaene. Sist sett løpende mot Røst.</p></div>';
   s.appendChild(poster);
 
   const mini = el('div','mini');
   mini.innerHTML = '<div><b>Værvarsel</b>Kuling av særskriving i kveld. Lokalt kraftige byger av «men».</div>' +
-                   '<div><b>Annonse</b>Selges: ett semikolon, helt ubrukt. Ingen har turt.</div>';
+                   '<div><b>Annonse</b>Selges: ett semikolon, helt ubrukt.</div>' +
+                   '<div><b>Rettelse</b>I går skrev vi «La oss spise Ola». Ola har det bra. Vi beklager.</div>' +
+                   '<div><b>Sport</b>Torsken vant 1 mot 0 over fiskeren. Det var et jevnt oppgjør.</div>';
   s.appendChild(mini);
 
   const row = el('div','row');
@@ -968,7 +974,7 @@ function endLevel(passed){
     s.appendChild(el('h2','hl', PASS_HEADS[Math.floor(Math.random() * PASS_HEADS.length)]));
     s.appendChild(el('p','flavor','Du er nå <b>' + RANKS[rankIdx()].toLowerCase() + '</b>.'));
   } else {
-    s.appendChild(el('h2','hl','Tre feil, og pressa står stille'));
+    s.appendChild(el('h2','hl', FAIL_HEADS[Math.floor(Math.random() * FAIL_HEADS.length)]));
     s.appendChild(el('p','flavor','Utgiveren sukker, men gir deg en ny sjanse.'));
   }
   const stats = el('div','stats');
