@@ -314,7 +314,9 @@ const BASE = [
    {t:'Heisann, hvordan går det med deg?'},
    {t:'Hvor er du, Ida?'},
    {t:'Nei, Ola, hunden har ikke spist leksene.'},
-   {t:'Ja, mamma, jeg har pusset tennene.'}
+   {t:'Ja, mamma, jeg har pusset tennene.'},
+   {t:'Sara kom hit i går.', why:'Ingen snakker til Sara. Setningen handler bare om henne. Ingen komma.'},
+   {t:'Jeg så Ola i butikken.', why:'Her snakker du ikke til Ola, du forteller om ham. Ingen komma.'}
   ]},
 { name:'Og, eller, for og så', cat:'Og, eller, for, så', type:'comma', flavor:'«Fem små ord,» sier utgiveren. «Som ansatte hos oss: små, men viktige.»',
   model:{ q:'Det regnet så vi ble hjemme.', steps:['Finn ett av de fem små ordene: <b>«så»</b>.','Delen før er «Det regnet». Kan den stå alene? Ja.','Delen etter er «vi ble hjemme». Kan den stå alene? Ja.','Begge kan stå alene, så det blir komma foran «så».'], res:'Det regnet<b>,</b> så vi ble hjemme.' },
@@ -391,6 +393,7 @@ const BASE = [
    {t:'Læreren, som hadde hørt det før, smilte.'},
    {t:'Kaffen, som var kald, ble drukket likevel.'},
    {t:'Vi gikk, selv om det regnet, hele veien hjem.'},
+   {t:'Ola elsker å fiske i havet.'},
    {t:'Hun spiste mye is og ble dårlig i magen.', why:'Her er det ingen ekstra opplysning, og det er bare «hun» som gjør begge tingene. Ingen komma.'}
   ]},
 { name:'Som-setningen', cat:'Som-setning', type:'comma', flavor:'«Den som leter, finner,» sier utgiveren. «Det gjelder ikke kommaene våre.»',
@@ -457,7 +460,10 @@ const BASE = [
    {q:'Du roper en advarsel. Hvilken setning er riktig?', o:['Pass opp for bilen!','Pass opp for bilen?','Pass opp for bilen,'], why:'Når noen roper eller advarer, bruker vi utropstegn.'},
    {q:'Hvilken setning er riktig?', o:['Du trenger tre ting til turen: lue, votter og skjerf.','Du trenger tre ting til turen; lue, votter og skjerf.','Du trenger tre ting til turen. lue, votter og skjerf.'], why:'Kolon (:) står foran en liste, når det som står før er en hel setning.'},
    {q:'Hvilken setning er riktig?', o:['Vi kjøpte tre ting: brød, ost og melk.','Vi kjøpte tre ting. brød, ost og melk.','Vi kjøpte tre ting, brød: ost og melk.'], why:'Kolon (:) står foran listen, når det som står før er en hel setning.'},
-   {q:'Hvilken setning har riktig stor bokstav?', o:['Han kom hjem. Så spiste han middag.','Han kom hjem. så spiste han middag.','han kom hjem. Så spiste han middag.'], why:'En ny setning starter med stor bokstav.'}
+   {q:'Hvilken setning har riktig stor bokstav?', o:['Han kom hjem. Så spiste han middag.','Han kom hjem. så spiste han middag.','han kom hjem. Så spiste han middag.'], why:'En ny setning starter med stor bokstav.'},
+   {q:'Hvilken setning er riktig?', o:['Hva er klokka?','Hva er klokka.','Hva er klokka!'], why:'Et spørsmål får spørsmålstegn.'},
+   {q:'Læreren roper at det brenner. Hvilken setning er riktig?', o:['Brann! Alle ut!','Brann? Alle ut?','Brann. Alle ut,'], why:'Når noen roper, bruker vi utropstegn.'},
+   {q:'Hvilken setning er riktig?', o:['Jeg har tre kjæledyr: en hund, en katt og en fisk.','Jeg har tre kjæledyr; en hund, en katt og en fisk.','Jeg har tre kjæledyr. en hund, en katt og en fisk.'], why:'Kolon (:) står foran listen, når det som står før er en hel setning.'}
   ]},
 { name:'Replikker, apostrof og bindestrek', cat:'Replikk og apostrof', type:'mc',
   model:{ q:'«Jeg kommer snart» sa Ola', steps:['Noen sier noe, og det står i gåseøyne.','Komma settes inni gåseøynene.','Etter gåseøynene bruker du liten bokstav: «sa».'], res:'«Jeg kommer snart<b>,</b>» sa Ola.' }, flavor:'«Gåseøyne,» sier utgiveren. «Det eneste med gjess som ikke er farlig.»',
@@ -474,7 +480,10 @@ const BASE = [
    {q:'Hvilken skrivemåte er riktig?', o:['Lars’ bil','Lars bil','Lars’s bil'], why:'Navn som slutter på s får bare en apostrof: Lars’ bil.'},
    {q:'Hvilken skrivemåte er riktig?', o:['Jonas’ sykkel','Jonas sykkel','Jonas’s sykkel'], why:'Navn som slutter på s får bare en apostrof: Jonas’ sykkel.'},
    {q:'Hvilken skrivemåte er riktig?', o:['Olas sykkel','Ola’s sykkel','Olas’ sykkel'], why:'Ellers får navnet bare -s, uten apostrof: Olas sykkel.'},
-   {q:'Hvilken skrivemåte er riktig?', o:['en 5-åring','en 5 åring','en 5åring'], why:'Tall og ord skrives sammen med bindestrek: 5-åring.'}
+   {q:'Hvilken skrivemåte er riktig?', o:['en 5-åring','en 5 åring','en 5åring'], why:'Tall og ord skrives sammen med bindestrek: 5-åring.'},
+   {q:'Hvilken setning er riktig skrevet?', o:['«Kom hit!» ropte mamma.','«Kom hit!», ropte mamma.','«Kom hit.» ropte mamma.'], why:'Etter utropstegn kommer det ikke komma, og «ropte» får liten bokstav.'},
+   {q:'Hvilken skrivemåte er riktig?', o:['Karis hund','Kari’s hund','Karis’ hund'], why:'Navnet slutter ikke på s, så det får bare -s, uten apostrof: Karis hund.'},
+   {q:'Hvilken skrivemåte er riktig?', o:['en 10-åring','en 10 åring','en 10åring'], why:'Tall og ord skrives sammen med bindestrek: 10-åring.'}
   ]},
 { name:'Liv eller død', cat:'Mening', type:'mc',
   model:{ q:'Spis mamma!', steps:['Les begge alternativene og tenk på hva hvert av dem betyr.','Snakker du <i>til</i> mamma, eller er mamma maten?','Komma viser at du snakker til henne.'], res:'Spis<b>,</b> mamma!' }, flavor:'«Siste utgave,» hvisker utgiveren. «Ett tegn kan avgjøre hvem som blir spist.»',
