@@ -78,6 +78,9 @@ body{margin:0;color:var(--ink);font-family:var(--serif);font-size:19.5px;line-he
 .lead{margin:0 0 4px;font-size:18px;color:var(--soft);font-style:italic}
 .phrase{font-size:clamp(26px,5.4vw,36px);line-height:1.4;margin:4px 0 2px}
 .ex.nu .mk{color:var(--soft)}
+.steps{margin:8px 0 10px;padding-left:24px}
+.steps li{margin:5px 0;line-height:1.45}
+.mq{font-size:1.08em}
 /* HUD */
 .hud{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 2px;margin:0 0 14px;font-size:15.5px}
 .hud b{font-family:var(--disp)}
@@ -237,7 +240,8 @@ const FAIL_HEADS = [
    DATA: tolv utgaver
    ============================================================ */
 const BASE = [
-{ name:'Oppramsingen', cat:'Lister', type:'comma', flavor:'',
+{ name:'Oppramsingen', cat:'Lister', type:'comma', flavor:'«Ting kommer i lister,» sier utgiveren. «Dessverre også regninger.»',
+  model:{ q:'Mamma kjøpte epler pærer bananer og druer.', steps:['Finn tingene som nevnes etter hverandre: <i>epler, pærer, bananer, druer</i>.','Sett komma mellom dem.','Ikke sett komma foran «og».'], res:'Mamma kjøpte epler<b>,</b> pærer<b>,</b> bananer og druer.' },
   rule:{ text:'En <b>liste</b> er når du nevner flere ting etter hverandre. Skill dem med komma. Foran det siste «og» skal det <b>ikke</b> være komma.',
     ex:[{ok:1,h:'Jeg kjøpte epler<b>,</b> pærer og bananer.'},{ok:0,h:'Jeg kjøpte epler, pærer<b class="x">,</b> og bananer.'},{ok:1,h:'Jeg kjøpte epler og pærer. <small>(bare to ting)</small>'}] },
   how:'Klikk i luken etter et ord for å sette komma. Trenger ikke setningen komma, sender du den inn som den er.',
@@ -254,10 +258,13 @@ const BASE = [
    {t:'Hunden løp over bakken, gjennom skogen og ned til stranda.'},
    {t:'Det blåste, regnet og haglet hele natten.'},
    {t:'Hun er snill, flink og morsom.'},
+   {t:'På Værøy kan du få sol, regn, snø og hagl i løpet av én lunsj.'},
+   {t:'Læreren drikker kaffe, kaffe og mer kaffe.'},
    {t:'Ola kjøpte potetgull og brus.'},
    {t:'Vi så sel og hval fra båten.'}
   ]},
-{ name:'Bare «men»', cat:'«Men»', type:'comma', flavor:'',
+{ name:'Bare «men»', cat:'«Men»', type:'comma', flavor:'«Jeg liker ordet men,» sier utgiveren. «Det kommer alltid noe etter.»',
+  model:{ q:'Jeg liker fisk men jeg liker ikke fiskekaker.', steps:['Let etter ordet <b>«men»</b>.','Sett komma rett foran.'], res:'Jeg liker fisk<b>,</b> men jeg liker ikke fiskekaker.' },
   pre:[
     '<div class="kicker">Lærerunde · utgave 2</div><h2 class="hl">Fem små ord som binder</h2>' +
     '<div class="box"><p class="measure" style="margin-top:0">Noen små ord binder sammen to deler av en setning. Husk dem:</p>' +
@@ -281,9 +288,13 @@ const BASE = [
    {t:'Solen skinte, men det var kaldt.'},
    {t:'Katten sov hele dagen, men om natten var den våken.'},
    {t:'Alle var i godt humør, men ingen turte å si det.'},
-   {t:'Hunden var liten, men den bjeffet høyt.'}
+   {t:'Hunden var liten, men den bjeffet høyt.'},
+   {t:'Fiskeren lovet stor fangst, men kom hjem med en støvel.'},
+   {t:'Været var fint, men bare i tre minutter.'},
+   {t:'Jeg skulle rydde rommet, men så fant jeg en gammel bok.'}
   ]},
-{ name:'Snakk til noen', cat:'Hei og navn', type:'comma', flavor:'',
+{ name:'Snakk til noen', cat:'Hei og navn', type:'comma', flavor:'«Å snakke til noen er en kunst,» sier utgiveren. «Å høre etter er en annen.»',
+  model:{ q:'Kom hit Sara!', steps:['Snakker setningen til noen? Ja, til Sara.','Sett komma foran navnet.','Står navnet midt i setningen, får det komma på begge sider.'], res:'Kom hit<b>,</b> Sara!' },
   rule:{ text:'Snakker du <i>til</i> noen? Da får navnet komma: <b>Kom hit, Sara!</b> Det samme gjelder «hei», «ja» og «nei» først i setningen.',
     ex:[{ok:1,h:'Hei<b>,</b> Ola!'},{ok:1,h:'Du<b>,</b> Emil<b>,</b> kan du hjelpe meg?'},{ok:0,h:'Kom hit <b class="x">Sara</b>!'}] },
   how:'Klikk i luken etter et ord for å sette komma.',
@@ -301,9 +312,12 @@ const BASE = [
    {t:'Nei, kjære Else, det er umulig.'},
    {t:'Å, så fint det er her!'},
    {t:'Heisann, hvordan går det med deg?'},
-   {t:'Hvor er du, Ida?'}
+   {t:'Hvor er du, Ida?'},
+   {t:'Nei, Ola, hunden har ikke spist leksene.'},
+   {t:'Ja, mamma, jeg har pusset tennene.'}
   ]},
-{ name:'Og, eller, for og så', cat:'Og, eller, for, så', type:'comma', flavor:'',
+{ name:'Og, eller, for og så', cat:'Og, eller, for, så', type:'comma', flavor:'«Fem små ord,» sier utgiveren. «Som ansatte hos oss: små, men viktige.»',
+  model:{ q:'Det regnet så vi ble hjemme.', steps:['Finn ett av de fem små ordene: <b>«så»</b>.','Delen før er «Det regnet». Kan den stå alene? Ja.','Delen etter er «vi ble hjemme». Kan den stå alene? Ja.','Begge kan stå alene, så det blir komma foran «så».'], res:'Det regnet<b>,</b> så vi ble hjemme.' },
   rule:{ text:'Nå tar vi resten av de fem små ordene: <b>og, eller, for</b> og <b>så</b>. Spør deg selv: <b>Kan begge delene stå alene som hele setninger?</b> Da skal det være komma foran ordet. Er det bare én hel setning, blir det ikke komma.',
     ex:[{ok:1,h:'Mamma lager mat<b>,</b> og pappa dekker bordet.'},{ok:1,h:'Det regnet<b>,</b> så vi ble hjemme.'},{ok:1,h:'Mamma lager mat og dekker bordet. <small>(bare mamma gjør noe, ingen komma)</small>'}],
     tip:'Test: Er det to som gjør noe? Da skal det være komma.' },
@@ -327,9 +341,12 @@ const BASE = [
    {t:'Det regnet, så vi ble hjemme.'},
    {t:'Jeg var trøtt, så jeg la meg tidlig.'},
    {t:'Vi var sultne, så vi spiste opp alt.'},
-   {t:'Ida smilte, så alle ble glade.'}
+   {t:'Ida smilte, så alle ble glade.'},
+   {t:'Det var mandag, så ingen var i godt humør.'},
+   {t:'Læreren smilte, for det var fredag.'}
   ]},
-{ name:'Komma etter leddsetning', cat:'Leddsetning først', type:'comma', flavor:'',
+{ name:'Komma etter leddsetning', cat:'Leddsetning først', type:'comma', flavor:'«Først henger det litt i lufta,» sier utgiveren. «Så kommer kommaet og redder dagen.»',
+  model:{ q:'Når sola går ned blir det kaldt.', steps:['Starter setningen med noe som henger i lufta? «Når sola går ned»: ja.','Finn stedet der den biten slutter og en ferdig del begynner: «blir det kaldt».','Sett komma der de to møtes.'], res:'Når sola går ned<b>,</b> blir det kaldt.' },
   rule:{ text:'En <b>leddsetning</b> henger i lufta (den starter ofte med <i>når, hvis, fordi</i>). Starter setningen med en leddsetning, setter du komma der den slutter. Står leddsetningen sist, blir det ikke komma.',
     ex:[{ok:1,h:'Hvis det regner<b>,</b> blir vi hjemme.'},{ok:1,h:'Vi blir hjemme hvis det regner. <small>(leddsetning sist)</small>'}],
     tip:'Etter leddsetningen kommer en del som kan stå alene. Sett komma mellom dem.' },
@@ -349,9 +366,12 @@ const BASE = [
    {t:'Jeg vet at du har rett.', why:'Leddsetningen «at du har rett» står sist. Ingen komma.'},
    {t:'Mens læreren hentet kopier, snakket elevene sammen.'},
    {t:'Hun gikk hjem da det ble mørkt.'},
-   {t:'Siden det var så sent, tok vi taxi.'}
+   {t:'Siden det var så sent, tok vi taxi.'},
+   {t:'Hvis ferga går i tide, har noe gått galt.'},
+   {t:'Når det regner på Værøy, regner det sidelengs.'}
   ]},
-{ name:'Ekstra opplysninger', cat:'Ekstra opplysninger', type:'comma', flavor:'',
+{ name:'Ekstra opplysninger', cat:'Ekstra opplysninger', type:'comma', flavor:'«Ekstra opplysninger,» sier utgiveren. «Som regel det ingen spurte om.»',
+  model:{ q:'Ola som er ti år elsker å fiske.', steps:['Finn biten som bare forteller litt mer: «som er ti år».','Stryk den. Det står igjen «Ola elsker å fiske». Er det en hel setning? Ja.','Da får biten komma på begge sider.'], res:'Ola<b>,</b> som er ti år<b>,</b> elsker å fiske.' },
   rule:{ text:'En <b>ekstra opplysning</b> er en bit midt i setningen som bare forteller litt mer. Den får komma <b>før og etter</b>.',
     ex:[{ok:1,h:'Ola<b>,</b> som er ti år gammel<b>,</b> elsker å fiske.'},{ok:0,h:'Ola <b class="x">som er ti år gammel</b> elsker å fiske.'}],
     tip:'Stryk den ekstra biten. Står det fortsatt en hel setning igjen? Da skal biten ha komma på begge sider.' },
@@ -368,10 +388,13 @@ const BASE = [
    {t:'Hovedstaden i Norge, Oslo, ligger ved en fjord.'},
    {t:'Fiskeren, en gammel mann med hvitt skjegg, smilte til oss.'},
    {t:'Bestemor, som er åtti år, bor i Bodø.'},
+   {t:'Læreren, som hadde hørt det før, smilte.'},
+   {t:'Kaffen, som var kald, ble drukket likevel.'},
    {t:'Vi gikk, selv om det regnet, hele veien hjem.'},
    {t:'Hun spiste mye is og ble dårlig i magen.', why:'Her er det ingen ekstra opplysning, og det er bare «hun» som gjør begge tingene. Ingen komma.'}
   ]},
-{ name:'Som-setningen', cat:'Som-setning', type:'comma', flavor:'',
+{ name:'Som-setningen', cat:'Som-setning', type:'comma', flavor:'«Den som leter, finner,» sier utgiveren. «Det gjelder ikke kommaene våre.»',
+  model:{ q:'Den som leter finner.', steps:['Finn som-biten: «som leter».','Den hører til første ordet: «Den som leter».','Sett komma når som-biten er slutt.'], res:'Den som leter<b>,</b> finner.' },
   rule:{ text:'En <b>som-setning</b> er en leddsetning. Hører den til første ordet i setningen (<i>Den som leter</i>, <i>Alle som er ferdige</i>), kommer komma <b>etter</b> den. Står den sist: ingen komma.',
     ex:[{ok:1,h:'Den som leter<b>,</b> finner.'},{ok:1,h:'Jeg kjenner en fisker som bor på Værøy. <small>(som-setning sist)</small>'}],
     tip:'Står det et navn foran «som»? Da er det en ekstra opplysning, med komma på begge sider.' },
@@ -385,13 +408,16 @@ const BASE = [
    {t:'De som ikke har gjort leksene, må sitte igjen.'},
    {t:'Bare de som kom i tide, fikk plass på bussen.'},
    {t:'Den som leter, finner.'},
+   {t:'Alle som liker mandag, kan rekke opp hånda.'},
+   {t:'De som alltid har rett, trenger sjelden korrektur.'},
    {t:'Alle som bor på Værøy, kjenner lundefuglen.'},
    {t:'Jeg ser en fugl som flyr over fjellet.'},
    {t:'Hun har en bror som bor i Bodø.'},
    {t:'Det er mange som liker fisk.'},
    {t:'Ola, som er ti år, elsker å fiske.', why:'Ola er et navn, så «som er ti år» er en ekstra opplysning: komma på begge sider.'}
   ]},
-{ name:'Ord som hører sammen', cat:'Særskriving', type:'join', flavor:'«Ordene i trykkeriet har blitt for ensomme,» sukker utgiveren.',
+{ name:'Ord som hører sammen', cat:'Særskriving', type:'join',
+  model:{ q:'Pappa kjøpte en ny fiske båt.', steps:['Se på to ord som står ved siden av hverandre: «fiske båt».','Er det en ny slags ting? En fiskebåt er en slags båt: ja.','Da skriver vi dem sammen.'], res:'Pappa kjøpte en ny <u>fiskebåt</u>.' }, flavor:'«Ordene i trykkeriet har blitt for ensomme,» sukker utgiveren.',
   rule:{ text:'Dette heter <b>særskriving</b>: når ett ord blir skrevet som to. Når to ord blir <b>ett nytt ord</b>, skriver du dem <b>sammen</b>: <i>fiskebåt</i>, ikke «fiske båt». Et ord som bare beskriver (<i>rød, ny, lang</i>) står for seg selv: <i>rød bil</i>. Navn står også for seg selv: <i>Værøy skole</i>.',
     ex:[{ok:1,h:'en fiskebåt'},{ok:0,h:'en <b class="x">fiske båt</b>'},{ok:1,h:'en rød bil'}],
     tip:'Spør deg selv: er det en ny slags ting? En fiskebåt er en slags båt. En rød bil er bare en bil som er rød.' },
@@ -408,13 +434,15 @@ const BASE = [
    {t:'Hun jobber på Værøy skole.', why:'Skolenavn skrives med mellomrom: «Værøy skole».'},
    {t:'Vi gikk en lang tur i fjellet.', why:'«Lang» beskriver turen. Det blir ikke ett nytt ord.'},
    {t:'Jeg glemte tann+børsten hjemme.'},
+   {t:'Elevene spiste skole+lunsj.'},
    {t:'Mamma lager alltid gode fiske+kaker.'},
    {t:'Det var en vakker sol+nedgang over havet.'},
    {t:'Jeg ser ut av kjøkken+vinduet.'},
    {t:'Gutten spilte fotball i skole+gården.'},
    {t:'Gamle Per har en rød bil.', why:'«Gamle Per» er et navn, og «rød» beskriver bilen. Alt står hver for seg.'}
   ]},
-{ name:'Spørsmål, utrop og kolon', cat:'? ! og :', type:'mc', flavor:'«Det finnes faktisk andre tegn enn komma,» sier utgiveren.',
+{ name:'Spørsmål, utrop og kolon', cat:'? ! og :', type:'mc',
+  model:{ q:'Hva heter du', steps:['Les setningen. Spør den om noe?','Ja, da skal den ha spørsmålstegn.','Velg alternativet som slutter med ?'], res:'Hva heter du<b>?</b>' }, flavor:'«Det finnes faktisk andre tegn enn komma,» sier utgiveren.',
   rule:{ bullets:[
       '<b>?</b> når noen spør om noe. Men «Hun spurte om …» får punktum.',
       '<b>!</b> når noen roper eller advarer.',
@@ -431,7 +459,8 @@ const BASE = [
    {q:'Hvilken setning er riktig?', o:['Vi kjøpte tre ting: brød, ost og melk.','Vi kjøpte tre ting. brød, ost og melk.','Vi kjøpte tre ting, brød: ost og melk.'], why:'Kolon (:) står foran listen, når det som står før er en hel setning.'},
    {q:'Hvilken setning har riktig stor bokstav?', o:['Han kom hjem. Så spiste han middag.','Han kom hjem. så spiste han middag.','han kom hjem. Så spiste han middag.'], why:'En ny setning starter med stor bokstav.'}
   ]},
-{ name:'Replikker, apostrof og bindestrek', cat:'Replikk og apostrof', type:'mc', flavor:'',
+{ name:'Replikker, apostrof og bindestrek', cat:'Replikk og apostrof', type:'mc',
+  model:{ q:'«Jeg kommer snart» sa Ola', steps:['Noen sier noe, og det står i gåseøyne.','Komma settes inni gåseøynene.','Etter gåseøynene bruker du liten bokstav: «sa».'], res:'«Jeg kommer snart<b>,</b>» sa Ola.' }, flavor:'«Gåseøyne,» sier utgiveren. «Det eneste med gjess som ikke er farlig.»',
   rule:{ bullets:[
       'Når noen sier noe (en <b>replikk</b>): «Jeg kommer,» sa Ola. <small>(komma inni gåseøynene, liten bokstav på «sa»)</small>',
       'Navn som slutter på s: <i>Lars’ bil</i>. Ellers bare -s: <i>Olas sykkel</i>.',
@@ -447,7 +476,8 @@ const BASE = [
    {q:'Hvilken skrivemåte er riktig?', o:['Olas sykkel','Ola’s sykkel','Olas’ sykkel'], why:'Ellers får navnet bare -s, uten apostrof: Olas sykkel.'},
    {q:'Hvilken skrivemåte er riktig?', o:['en 5-åring','en 5 åring','en 5åring'], why:'Tall og ord skrives sammen med bindestrek: 5-åring.'}
   ]},
-{ name:'Liv eller død', cat:'Mening', type:'mc', flavor:'«Siste utgave,» hvisker utgiveren. «Ett tegn kan avgjøre hvem som blir spist.»',
+{ name:'Liv eller død', cat:'Mening', type:'mc',
+  model:{ q:'Spis mamma!', steps:['Les begge alternativene og tenk på hva hvert av dem betyr.','Snakker du <i>til</i> mamma, eller er mamma maten?','Komma viser at du snakker til henne.'], res:'Spis<b>,</b> mamma!' }, flavor:'«Siste utgave,» hvisker utgiveren. «Ett tegn kan avgjøre hvem som blir spist.»',
   rule:{ text:'Ett lite tegn kan endre hele meningen. Les nøye, og velg setningen som sier det du <i>vil</i> si.' },
   how:'Les situasjonen og trykk på setningen som passer.',
   recap:'Ett komma kan flytte hele meningen, så tenk deg om!',
@@ -461,7 +491,8 @@ const BASE = [
 ];
 
 /* ---- Gjenkjenningsutgaver (ingen komma ennå) ---- */
-const REC_LS = { name:'Kan det stå alene?', cat:'Leddsetninger', type:'mc', fixed:true, flavor:'',
+const REC_LS = { name:'Kan det stå alene?', cat:'Leddsetninger', type:'mc', fixed:true, flavor:'«Noen setninger henger i lufta,» sier utgiveren. «Som møtene våre.»',
+  model:{ q:'Når Ola spiser fisk', steps:['Les biten høyt.','Kan du sette punktum og være ferdig? Nei, du venter på mer.','Da henger den i lufta: <b>leddsetning</b>.'], res:'Leddsetning (henger i lufta)' },
   pre:[
     '<div class="kicker">Lærerunde · utgave 3</div><h2 class="hl">Hva er en hel setning?</h2>' +
     '<div class="box"><p class="measure" style="margin-top:0">Før du kan sette komma mellom setninger, må du vite hva en hel setning er. Tenk på det slik:</p>' +
@@ -491,7 +522,8 @@ const REC_LS = { name:'Kan det stå alene?', cat:'Leddsetninger', type:'mc', fix
    {q:'Det ble mørkt', c:1, why:'En hel tanke som kan stå alene: helsetning.'},
    {q:'Vi hadde spist', c:1, why:'En hel tanke som kan stå alene: helsetning.'}
   ]};
-const REC_HS = { name:'Hvor mange hele setninger?', cat:'Helsetninger', type:'mc', fixed:true, flavor:'',
+const REC_HS = { name:'Hvor mange hele setninger?', cat:'Helsetninger', type:'mc', fixed:true, flavor:'«Én som gjør noe er en helsetning,» sier utgiveren. «To som gjør noe er et møte.»',
+  model:{ q:'Hunden bjeffet og katten klatret opp i treet.', steps:['Finn dem som gjør noe: <i>hunden</i> og <i>katten</i>.','To som gjør noe betyr to hele setninger.'], res:'To helsetninger' },
   lead:'Hvor mange hele setninger er det her?',
   o:['Én helsetning','To helsetninger'],
   rule:{ text:'En <b>helsetning</b> har et <b>subjekt</b> (den som gjør noe) og et verb (det som blir gjort). Finn den eller dem som gjør noe. Én som gjør noe betyr én helsetning. To som gjør noe betyr to helsetninger.',
@@ -635,6 +667,15 @@ function startIntro(i){
     (lv.flavor ? '<p class="flavor">' + lv.flavor + '</p>' : '') +
     '<div class="box"><div class="boxhead">Regel</div>' + ruleHTML(i) + '</div><p class="hint">' + lv.how + '</p>';
   const pages = (lv.pre || []).concat([rulePage]);
+  if (lv.model) {
+    const m = lv.model;
+    pages.push('<div class="kicker">Se hvordan det gjøres</div><h2 class="hl">Slik tenker en redaktør</h2>' +
+      '<div class="box"><p class="measure" style="margin-top:0">Jeg får denne saken:</p>' +
+      '<div class="ex nu"><span class="mk">▸</span><span class="mq">' + m.q + '</span></div>' +
+      '<p class="measure" style="margin-bottom:0">Jeg tenker høyt:</p><ol class="steps">' + m.steps.map(t => '<li>' + t + '</li>').join('') + '</ol>' +
+      '<div class="ex ok"><span class="mk">✓</span><span class="mq">' + m.res + '</span></div></div>' +
+      '<p class="hint">Neste gang er det din tur. Tipsene står i «Regel og tips» på hver sak.</p>');
+  }
   pager({ badge:'Lærerunde (ingen poeng)', pages, doneLabel:'Start utgaven →', onDone: () => { T.seen[i] = true; startLevel(i); } });
 }
 
@@ -805,7 +846,7 @@ function nextQuestion(){
 
   const rc = el('details','recap');
   rc.open = G.i === 0;
-  rc.innerHTML = '<summary>Regel</summary><p>' + lv.recap + '</p>';
+  rc.innerHTML = '<summary>Regel og tips</summary><p>' + lv.recap + '</p>' + (lv.model ? '<p style="margin-bottom:0"><b>Tenk slik:</b></p><ol class="steps">' + lv.model.steps.map(t => '<li>' + t + '</li>').join('') + '</ol>' : '');
   s.appendChild(rc);
 
   const clip = el('div','clip');
