@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kysttidende: Redaktøren</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f1e6c9; --ink:#15110a; --soft:#4d422d; --red:#9c2318; --green:#2b5a28; --amber:#a85f00; --line:#2a2417;
+  --black:'UnifrakturCook','Old English Text MT','Times New Roman',serif;
+  --serif:'Old Standard TT',Georgia,'Times New Roman',serif;
+  --disp:'Playfair Display',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:19.5px;line-height:1.6;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;background:#a99468;background-image:radial-gradient(ellipse at 50% 0%,#c4af82,#9c8760);min-height:100vh}
+.hidden{display:none!important}
+.paper{
+  max-width:820px;margin:22px auto;padding:30px 38px 26px;position:relative;
+  background-color:var(--paper);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .1  0 0 0 .16 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    radial-gradient(ellipse at 50% 40%,rgba(255,250,232,.5),rgba(150,120,60,.2) 100%);
+  box-shadow:0 12px 34px rgba(40,25,5,.5), inset 0 0 0 9px var(--paper), inset 0 0 0 11px var(--line), inset 0 0 0 13px var(--paper), inset 0 0 0 14px var(--line);
+}
+@media (max-width:640px){
+  body{font-size:18px}
+  .paper{margin:0;padding:26px 20px 22px;box-shadow:inset 0 0 0 7px var(--paper), inset 0 0 0 8px var(--line)}
+}
+/* Mast */
+.mast{text-align:center;margin-bottom:12px}
+.topline{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 0;margin-bottom:4px}
+@media (max-width:560px){.topline span:nth-child(2){display:none}}
+.title{font-family:var(--black);font-weight:700;font-size:clamp(42px,9.5vw,76px);line-height:1.05;margin:2px 0 0}
+.title .k{font-size:.9em}
+.sub{font-style:italic;font-size:15.5px;color:var(--soft)}
+.orn{display:flex;align-items:center;gap:10px;margin:8px 0}
+.orn::before,.orn::after{content:"";flex:1;border-top:3px double var(--line)}
+.orn i{width:9px;height:9px;background:var(--line);transform:rotate(45deg);display:block}
+/* Type */
+.hl{font-family:var(--black);font-weight:700;line-height:1.12;margin:4px 0 8px;font-size:clamp(29px,6.2vw,44px)}
+.hl.small{font-family:var(--disp);font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(17px,3.6vw,21px);margin:8px 0 6px}
+.kicker{font-family:var(--disp);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--red)}
+.ingress{font-size:21px;font-style:italic;line-height:1.5;margin:4px 0 14px}
+.flavor{font-style:italic;color:var(--soft);margin:2px 0 12px}
+.measure{max-width:34em}
+/* Boxes */
+.box{border:1px solid var(--line);outline:1px solid var(--line);outline-offset:3px;margin:16px 4px;padding:12px 18px;background:rgba(222,203,158,.4)}
+.boxhead{font-family:var(--disp);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin-bottom:4px;color:var(--red)}
+.box p{margin:.3em 0}
+.box ul{margin:.3em 0 .3em 1.1em;padding:0}
+.box li{margin:.45em 0}
+.ex{display:flex;gap:10px;align-items:baseline;margin:8px 0;font-size:21px}
+.ex .mk{font-weight:700;width:1.3em;flex:none;text-align:center}
+.ex.ok .mk{color:var(--green)} .ex.no .mk{color:var(--red)}
+.ex b{color:var(--red);font-weight:700;font-size:1.15em;padding:0 1px;background:rgba(156,35,24,.13);border-radius:2px}
+.ex b.x{background:rgba(156,35,24,.2);text-decoration:underline wavy var(--red)}
+.ex small{font-size:.72em;color:var(--soft);font-style:italic}
+.tip{font-style:italic;color:var(--soft);margin-top:8px!important}
+/* Buttons */
+.btn{
+  appearance:none;border:2px solid var(--line);background:var(--ink);color:#f3e8c9;min-height:48px;
+  font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:.05em;
+  padding:10px 22px;cursor:pointer;border-radius:2px;box-shadow:3px 3px 0 rgba(31,26,18,.35);
+}
+.btn:hover{background:#3a2f1c}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(31,26,18,.35)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:rgba(31,26,18,.1)}
+.btn.big{font-size:19px;padding:12px 26px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.gap:focus-visible,.opt:focus-visible,.press input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+.row.split{justify-content:space-between}
+.lead{margin:0 0 4px;font-size:18px;color:var(--soft);font-style:italic}
+.phrase{font-size:clamp(26px,5.4vw,36px);line-height:1.4;margin:4px 0 2px}
+.ex.nu .mk{color:var(--soft)}
+/* HUD */
+.hud{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 2px;margin:0 0 14px;font-size:15.5px}
+.hud b{font-family:var(--disp)}
+.pencils{letter-spacing:.15em;color:var(--red);font-size:19px}
+.pencils .lost{opacity:.22;text-decoration:line-through}
+.hud button{font:inherit;background:none;border:0;text-decoration:underline;color:var(--soft);cursor:pointer;padding:4px 2px}
+/* Front */
+.poster{display:flex;gap:18px;align-items:center;border:2px solid var(--line);outline:1px solid var(--line);outline-offset:3px;margin:16px 4px;padding:12px 16px;background:rgba(222,203,158,.4)}
+.poster svg{flex:none;width:190px;height:auto}
+.poster h3{font-family:var(--black);font-size:34px;line-height:1;margin:0 0 4px;color:var(--red)}
+.poster p{margin:0;font-size:18px}
+@media (max-width:560px){.poster{flex-direction:column;text-align:center}}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 4px}
+.mini div{border-top:3px double var(--line);padding-top:6px;font-size:17px;line-height:1.45}
+.mini b{display:block;font-family:var(--disp);letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--red)}
+@media (max-width:560px){.mini{grid-template-columns:1fr}}
+.press{margin-top:22px;border-top:1px solid rgba(40,30,15,.4);padding-top:10px;text-align:center;font-size:14px;color:var(--soft)}
+.press label{display:block;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:4px}
+.press input{width:230px;max-width:80%;font:inherit;font-size:20px;text-align:center;letter-spacing:.25em;background:rgba(255,250,232,.7);border:1px solid var(--line);padding:5px 8px;color:var(--ink)}
+.press input::placeholder{letter-spacing:.05em;font-size:14px;font-style:italic}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.jump .btn{font-size:14px;padding:6px 12px;min-height:40px}
+/* Pager */
+.badge{display:inline-block;font-family:var(--disp);font-weight:900;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border:3px double var(--green);color:var(--green);padding:3px 10px;transform:rotate(-2deg);margin-bottom:8px}
+.dots{display:flex;gap:7px;margin:0 0 6px}
+.dots i{width:9px;height:9px;border:1.5px solid var(--line);transform:rotate(45deg);display:block}
+.dots i.on{background:var(--line)}
+.navrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+/* Task */
+.taskhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.byline{font-style:italic;color:var(--soft);font-size:14.5px}
+details.recap{margin:4px 0 10px;border-left:4px solid var(--red);background:rgba(156,35,24,.07);padding:4px 12px}
+details.recap summary{cursor:pointer;font-weight:700;font-size:15.5px}
+details.recap p{margin:4px 0 2px;font-size:17px}
+.clip{border:1px solid var(--line);background:#f8f0d8;padding:26px 22px;margin:14px 0 6px;box-shadow:3px 4px 0 rgba(31,26,18,.25);position:relative}
+.clip::before{content:"UTKLIPP";position:absolute;top:-9px;left:12px;background:var(--paper);padding:0 8px;font-size:11px;letter-spacing:.2em;color:var(--soft)}
+.q{font-size:21px;margin:0 0 4px;line-height:1.5}
+.sentence{display:flex;flex-wrap:wrap;align-items:baseline;font-size:clamp(24px,5vw,34px);line-height:2;padding:2px 0}
+.tok{display:inline-flex;align-items:baseline;margin-right:.3em}
+.w{border-bottom:3px solid transparent;border-radius:0 0 3px 3px;padding:0 1px}
+.gap{appearance:none;border:0;background:none;font:inherit;font-weight:700;color:var(--red);width:.6em;height:1.35em;padding:0;margin:0;cursor:pointer;position:relative;text-align:left;line-height:1.35}
+.gap::before{content:"";position:absolute;top:-8px;bottom:-8px;left:-6px;right:-5px}
+.gap::after{content:"";position:absolute;left:-1px;right:0;bottom:.12em;border-bottom:2px dotted rgba(60,45,20,.55)}
+.gap:hover::after{border-color:var(--red)}
+.gap.on::after{border-color:transparent}
+.gap.on{background:rgba(156,35,24,.12);border-radius:3px}
+.gap.ok{color:var(--green);background:rgba(43,90,40,.18)}
+.gap.extra{color:var(--red);background:rgba(156,35,24,.22);outline:2px solid var(--red);outline-offset:-1px;border-radius:3px}
+.gap.miss{color:var(--amber);outline:2px dashed var(--amber);outline-offset:0;border-radius:3px}
+.gap:disabled{cursor:default}
+.sentence.jm .gap{width:.28em}
+.sentence.jm .gap::before{left:-14px;right:-14px}
+.sentence.jm .gap::after{display:none}
+.sentence.jm .tok{margin-right:.02em}
+.sentence.jm .tok.jon{margin-right:0}
+.sentence.jm .tok.jon .gap{width:0}
+.sentence.jm .tok.jon .gap::before{left:-16px;right:-16px}
+.sentence.jm .gap:hover{background:rgba(156,35,24,.18)}
+.sentence.jm .gap.on,.sentence.jm .gap.ok,.sentence.jm .gap.extra,.sentence.jm .gap.miss{background:none;outline:0}
+.w.joinL,.w.joinR{border-bottom-color:var(--red)}
+.w.r-ok{border-bottom-color:var(--green)!important}
+.w.r-extra{border-bottom-color:var(--red)!important;border-bottom-style:dotted!important}
+.w.r-miss{border-bottom-color:var(--amber)!important;border-bottom-style:dashed!important}
+.hint{font-size:15.5px;color:var(--soft);font-style:italic;margin:4px 2px 8px}
+/* MC */
+.opts{display:grid;gap:12px;margin:14px 0}
+.opt{appearance:none;text-align:left;font:inherit;font-size:22px;line-height:1.4;color:var(--ink);background:#f8f0d8;border:2px solid var(--line);padding:12px 16px;cursor:pointer;display:flex;gap:14px;align-items:baseline;box-shadow:3px 3px 0 rgba(31,26,18,.25)}
+.opt .l{font-family:var(--disp);font-weight:900;color:var(--red)}
+.opt:hover:not(:disabled){background:#fff7dc}
+.opt.right{background:#cfe3c2;border-color:var(--green)}
+.opt.wrong{background:#efc6bf;border-color:var(--red)}
+.opt:disabled{cursor:default}
+/* Verdict */
+.verdict{display:flex;gap:30px;align-items:flex-start;border:2px solid var(--line);padding:14px 18px 14px 26px;margin:14px 0;background:rgba(222,203,158,.5)}
+.verdict.ok{border-color:var(--green)} .verdict.bad{border-color:var(--red)}
+.stamp{flex:none;margin-top:6px;font-family:var(--disp);font-weight:900;font-size:16px;letter-spacing:.1em;border:4px double currentColor;padding:6px 10px;transform:rotate(-7deg);text-transform:uppercase;opacity:.9;animation:stamp .35s ease-out both}
+.verdict.ok .stamp{color:var(--green)} .verdict.bad .stamp{color:var(--red)}
+@keyframes stamp{from{transform:rotate(-7deg) scale(1.9);opacity:0}to{transform:rotate(-7deg) scale(1);opacity:.9}}
+.vtext{flex:1;min-width:0}
+.vtext p{margin:0 0 6px}
+.facit{font-size:21px;background:#f8f0d8;border:1px dashed var(--soft);padding:6px 10px;margin:6px 0}
+.facit b{color:var(--green);background:rgba(43,90,40,.15);padding:0 2px}
+.facit u{text-decoration:none;border-bottom:3px solid var(--green)}
+.pts{font-weight:700;color:var(--green)}
+@media (max-width:560px){.verdict{flex-direction:column;gap:10px}}
+@media (prefers-reduced-motion:reduce){.stamp{animation:none}}
+/* End */
+.bigstamp{display:inline-block;font-family:var(--disp);font-weight:900;font-size:22px;letter-spacing:.16em;border:5px double currentColor;padding:6px 16px;transform:rotate(-4deg);margin:6px 0 10px;text-transform:uppercase}
+.bigstamp.ok{color:var(--green)} .bigstamp.bad{color:var(--red)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 30px;margin:10px 0}
+.stat b{display:block;font-family:var(--disp);font-size:28px;line-height:1.1}
+.stat span{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+table.car{width:100%;border-collapse:collapse;font-size:17px;margin:8px 0}
+table.car th,table.car td{border-bottom:1px solid rgba(40,30,15,.4);padding:6px;text-align:left}
+table.car th{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.bar{height:9px;background:rgba(40,30,15,.18);min-width:70px}
+.bar i{display:block;height:100%;background:var(--green)}
+.bar i.low{background:var(--red)} .bar i.mid{background:var(--amber)}
+.rb h3{font-family:var(--black);font-size:28px;margin:18px 0 2px}
+footer{border-top:3px double var(--line);margin-top:22px;padding-top:4px;text-align:center;font-family:var(--black);font-size:22px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="paper">
+  <header class="mast">
+    <div class="topline"><span>139. årgang</span><span>Uavhengig · Upartisk · Ukommatisk</span><span>Pris: ett komma</span></div>
+    <h1 class="title"><span class="k">K</span>ysttidende</h1>
+    <div class="sub">Avis for god tegnsetting og riktig skriving</div>
+    <div class="orn"><i></i></div>
+  </header>
+
+  <div id="hud" class="hud hidden">
+    <span><b id="hLevel"></b></span>
+    <span id="hSak"></span>
+    <span class="pencils" id="hLives"></span>
+    <span>Poeng: <b id="hScore">0</b></span>
+    <span>Serie: <b id="hStreak">0</b></span>
+    <span><button id="hRules">Regler</button> · <button id="hQuit">Avslutt</button></span>
+  </div>
+
+  <main>
+    <section id="s-front" class="screen"></section>
+    <section id="s-learn" class="screen hidden"></section>
+    <section id="s-task" class="screen hidden"></section>
+    <section id="s-end" class="screen hidden"></section>
+    <section id="s-career" class="screen hidden"></section>
+    <section id="s-rules" class="screen hidden"></section>
+  </main>
+
+  <footer>Kysttidende 2026</footer>
+</div>
+
+<script>
+"use strict";
+const PLAY = 7;
+const MAXLIVES = 3;
+const CODE_HASH = 8503481498382988;   // lærerkode (lagres ikke som tekst)
+const cyrb53 = (str, seed = 7) => {
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+};
+
+const RANKS = ['Redaktør på prøve','Redaktørvikar','Juniorredaktør','Redaktør','Vaktredaktør','Nyhetsredaktør','Kulturredaktør','Sportsredaktør','Debattredaktør','Politisk redaktør','Utenriksredaktør','Visesjefredaktør','Sjefredaktør'];
+const PASS_HEADS = [
+  'Lokal redaktør redder kommaet','Feilfri forside for flink redaktør','Stort tegnsettingstalent funnet på kysten',
+  'Utgiveren smilte, et sjeldent syn!','Utgaven gikk i trykken uten trøbbel','Skjerpet redaktør skriver seg oppover'
+];
+
+/* ============================================================
+   DATA: tolv utgaver
+   ============================================================ */
+const BASE = [
+{ name:'Oppramsingen', cat:'Lister', type:'comma', flavor:'',
+  rule:{ text:'En <b>liste</b> er når du nevner flere ting etter hverandre. Skill dem med komma. Foran det siste «og» skal det <b>ikke</b> være komma.',
+    ex:[{ok:1,h:'Jeg kjøpte epler<b>,</b> pærer og bananer.'},{ok:0,h:'Jeg kjøpte epler, pærer<b class="x">,</b> og bananer.'},{ok:1,h:'Jeg kjøpte epler og pærer. <small>(bare to ting)</small>'}] },
+  how:'Klikk i luken etter et ord for å sette komma. Trenger ikke setningen komma, sender du den inn som den er.',
+  recap:'Komma mellom tingene i en liste, men ikke foran «og».',
+  whyYes:'Komma mellom tingene, ikke foran «og».',
+  whyNo:'Bare to ting: ingen komma foran «og».',
+  items:[
+   {t:'På Værøy kan du se lundefugl, havørn, sel og hval.'},
+   {t:'Fiskeren fikk torsk, sei, hyse og kveite i garnet.'},
+   {t:'Til frokost spiste Ida brød, ost, egg og skinke.'},
+   {t:'I sekken lå det lue, votter, skjerf og en termos.'},
+   {t:'Jeg trenger melk, mel, sukker og smør til kaken.'},
+   {t:'Mandag, tirsdag og onsdag har vi norsk.'},
+   {t:'Hunden løp over bakken, gjennom skogen og ned til stranda.'},
+   {t:'Det blåste, regnet og haglet hele natten.'},
+   {t:'Hun er snill, flink og morsom.'},
+   {t:'Ola kjøpte potetgull og brus.'},
+   {t:'Vi så sel og hval fra båten.'}
+  ]},
+{ name:'Lille «men»', cat:'«Men»', type:'comma', flavor:'',
+  rule:{ text:'Foran «men» står det <b>alltid</b> komma.',
+    ex:[{ok:1,h:'Jeg er sulten<b>,</b> men maten er ikke ferdig.'},{ok:0,h:'Jeg er sulten <b class="x">men</b> maten er ikke ferdig.'}] },
+  how:'Klikk i luken etter et ord for å sette komma.',
+  recap:'Komma foran «men», alltid.',
+  whyYes:'Alltid komma foran «men».',
+  whyNo:'',
+  items:[
+   {t:'Jeg liker fisk, men jeg liker ikke fiskekaker.'},
+   {t:'Det regnet i dag, men vi gikk likevel på tur.'},
+   {t:'Ida er liten, men sterk.'},
+   {t:'Ferga skulle gå klokka åtte, men den var forsinket.'},
+   {t:'Han ropte høyt, men ingen hørte ham.'},
+   {t:'Jeg vil gjerne bli med, men jeg må gjøre lekser.'},
+   {t:'Solen skinte, men det var kaldt.'},
+   {t:'Katten sov hele dagen, men om natten var den våken.'},
+   {t:'Alle var i godt humør, men ingen turte å si det.'},
+   {t:'Vi kjøpte brød, ost og skinke, men glemte melka.', why:'Komma i listen (ikke foran «og») og foran «men».'}
+  ]},
+{ name:'Hei, du!', cat:'Hei og navn', type:'comma', flavor:'',
+  rule:{ text:'Sett komma etter <b>ja, nei og hei</b>. Sett også komma rundt navnet på den du snakker til.',
+    ex:[{ok:1,h:'Hei<b>,</b> Ola!'},{ok:1,h:'Du<b>,</b> Emil<b>,</b> kan du hjelpe meg?'},{ok:0,h:'Kom hit <b class="x">Sara</b>!'}] },
+  how:'Klikk i luken etter et ord for å sette komma.',
+  recap:'Komma etter «ja», «nei» og «hei», og rundt navnet på den du snakker til.',
+  whyYes:'Komma etter «ja», «nei» og «hei», og rundt navnet på den du snakker til.',
+  whyNo:'',
+  items:[
+   {t:'Hei, Ola!'},
+   {t:'Ja, det stemmer.'},
+   {t:'Nei, jeg har ikke sett hunden.'},
+   {t:'Kom hit, Sara!'},
+   {t:'Takk for maten, mamma.'},
+   {t:'Vi sees i morgen, kjære venner.'},
+   {t:'Du, Emil, kan du hjelpe meg?'},
+   {t:'Nei, kjære Else, det er umulig.'},
+   {t:'Å, så fint det er her!'},
+   {t:'Heisann, hvordan går det med deg?'},
+   {t:'Hvor er du, Ida?'}
+  ]},
+{ name:'Komma mellom helsetninger', cat:'To helsetninger', type:'comma', flavor:'',
+  rule:{ text:'En <b>helsetning</b> kan stå alene og har et <b>subjekt</b> (den som gjør noe). Er det <b>to</b> helsetninger med <b>og, eller</b> eller <b>for</b> imellom, setter du komma foran. Er det bare én som gjør alt, blir det ikke komma.',
+    ex:[{ok:1,h:'Mamma lager mat<b>,</b> og pappa dekker bordet.'},{ok:1,h:'Mamma lager mat og dekker bordet. <small>(bare mamma, ingen komma)</small>'}],
+    tip:'Test: Er det to som gjør noe? Da skal det være komma.' },
+  how:'Klikk i luken etter et ord for å sette komma. Ingen komma? Send inn som den er.',
+  recap:'Komma foran «og», «eller» og «for» når begge delene kan stå alene (to som gjør noe). Bare én som gjør alt: ingen komma.',
+  whyYes:'To helsetninger, hver med sin som gjør noe: komma foran «og», «eller» og «for».',
+  whyNo:'Det er den samme som gjør begge tingene. Da er det bare én helsetning, og ingen komma.',
+  items:[
+   {t:'Mamma lager middag, og pappa dekker bordet.'},
+   {t:'Mamma lager middag og dekker bordet.'},
+   {t:'Vi kan gå på kino, eller vi kan bli hjemme.'},
+   {t:'Vi kan gå på kino eller bli hjemme.'},
+   {t:'Ola tok med seg paraply, for det skulle regne.'},
+   {t:'Båten la fra kai, og alle på dekk vinket farvel.'},
+   {t:'Hunden bjeffet, og katten klatret opp i treet.'},
+   {t:'Hunden bjeffet og løp ut i hagen.'},
+   {t:'Jeg tar bussen, eller jeg går hjem.'},
+   {t:'Hun smilte og vinket til oss.'},
+   {t:'Elevene leste, og læreren gikk rundt i klasserommet.'},
+   {t:'Jeg gleder meg til ferien, for da skal vi til Bodø.'}
+  ]},
+{ name:'Komma etter leddsetning', cat:'Leddsetning først', type:'comma', flavor:'',
+  rule:{ text:'En <b>leddsetning</b> kan ikke stå alene (den starter ofte med <i>når, hvis, fordi</i>). Starter setningen med en leddsetning, setter du komma der den slutter. Står leddsetningen sist, blir det ikke komma.',
+    ex:[{ok:1,h:'Hvis det regner<b>,</b> blir vi hjemme.'},{ok:1,h:'Vi blir hjemme hvis det regner. <small>(leddsetning sist)</small>'}],
+    tip:'Etter leddsetningen kommer en del som kan stå alene. Sett komma mellom dem.' },
+  how:'Klikk i luken etter et ord for å sette komma. Ingen komma? Send inn som den er.',
+  recap:'Komma etter en leddsetning som står først. Står den sist: ingen komma.',
+  whyYes:'Leddsetningen står først: komma der den slutter.',
+  whyNo:'Leddsetningen står sist: ingen komma.',
+  items:[
+   {t:'Når sola går ned, blir det kaldt.'},
+   {t:'Hvis det regner, blir vi hjemme.'},
+   {t:'Fordi han var sliten, la han seg tidlig.'},
+   {t:'Selv om det blåste kraftig, gikk vi ut.'},
+   {t:'Da ferga kom, sto alle klare på kaia.'},
+   {t:'Etter at vi hadde spist, vasket vi opp.'},
+   {t:'Vi blir hjemme hvis det regner.'},
+   {t:'Han la seg tidlig fordi han var sliten.'},
+   {t:'Jeg vet at du har rett.', why:'Leddsetningen «at du har rett» står sist. Ingen komma.'},
+   {t:'Mens læreren hentet kopier, snakket elevene sammen.'},
+   {t:'Hun gikk hjem da det ble mørkt.'},
+   {t:'Siden det var så sent, tok vi taxi.'}
+  ]},
+{ name:'Ekstra opplysninger', cat:'Ekstra opplysninger', type:'comma', flavor:'',
+  rule:{ text:'En <b>ekstra opplysning</b> er en bit midt i setningen som bare forteller litt mer. Den får komma <b>før og etter</b>.',
+    ex:[{ok:1,h:'Ola<b>,</b> som er ti år gammel<b>,</b> elsker å fiske.'},{ok:0,h:'Ola <b class="x">som er ti år gammel</b> elsker å fiske.'}],
+    tip:'Stryk den ekstra biten. Står det fortsatt en hel setning igjen? Da skal biten ha komma på begge sider.' },
+  how:'Klikk i luken etter et ord for å sette komma. Husk begge sider.',
+  recap:'Komma både før og etter en ekstra opplysning midt i setningen.',
+  whyYes:'Ekstra opplysning midt i setningen: komma før og etter.',
+  whyNo:'Ingen ekstra opplysning her, så ingen komma.',
+  items:[
+   {t:'Ola, som er ti år gammel, elsker å fiske.'},
+   {t:'Naboen min, Per, har en gammel fiskebåt.'},
+   {t:'Katten vår, Nusse, sover hele dagen.'},
+   {t:'Vi skal, hvis været holder seg, gå til Måstad.'},
+   {t:'Ida, som sitter ved siden av meg, er flink i norsk.'},
+   {t:'Hovedstaden i Norge, Oslo, ligger ved en fjord.'},
+   {t:'Fiskeren, en gammel mann med hvitt skjegg, smilte til oss.'},
+   {t:'Bestemor, som er åtti år, bor i Bodø.'},
+   {t:'Vi gikk, selv om det regnet, hele veien hjem.'},
+   {t:'Hun spiste mye is og ble dårlig i magen.', why:'Her er det ingen ekstra opplysning, og det er bare «hun» som gjør begge tingene. Ingen komma.'}
+  ]},
+{ name:'Som-setningen', cat:'Som-setning', type:'comma', flavor:'',
+  rule:{ text:'En <b>som-setning</b> er en leddsetning. Hører den til første ordet i setningen (<i>Den som leter</i>, <i>Alle som er ferdige</i>), kommer komma <b>etter</b> den. Står den sist: ingen komma.',
+    ex:[{ok:1,h:'Den som leter<b>,</b> finner.'},{ok:1,h:'Jeg kjenner en fisker som bor på Værøy. <small>(som-setning sist)</small>'}],
+    tip:'Står det et navn foran «som»? Da er det en ekstra opplysning, med komma på begge sider.' },
+  how:'Klikk i luken etter et ord for å sette komma. Ingen komma? Send inn som den er.',
+  recap:'Komma etter som-biten når den hører til første ordet (Den som leter, finner). Står den sist: ingen komma.',
+  whyYes:'Som-biten hører til første ordet: komma etter den.',
+  whyNo:'Som-biten står sist: ingen komma.',
+  items:[
+   {t:'Den som kommer først, får premie.'},
+   {t:'Alle som er ferdige, kan gå ut.'},
+   {t:'De som ikke har gjort leksene, må sitte igjen.'},
+   {t:'Bare de som kom i tide, fikk plass på bussen.'},
+   {t:'Den som leter, finner.'},
+   {t:'Alle som bor på Værøy, kjenner lundefuglen.'},
+   {t:'Jeg ser en fugl som flyr over fjellet.'},
+   {t:'Hun har en bror som bor i Bodø.'},
+   {t:'Det er mange som liker fisk.'},
+   {t:'Ola, som er ti år, elsker å fiske.', why:'Ola er et navn, så «som er ti år» er en ekstra opplysning: komma på begge sider.'}
+  ]},
+{ name:'Særskrivingsjakten', cat:'Særskriving', type:'join', flavor:'«Ordene i trykkeriet har blitt for ensomme,» sukker utgiveren.',
+  rule:{ text:'Når to ord blir <b>ett nytt ord</b>, skriver du dem <b>sammen</b>: <i>fiskebåt</i>, ikke «fiske båt». Et ord som bare beskriver (<i>rød, ny, lang</i>) står for seg selv: <i>rød bil</i>. Navn står også for seg selv: <i>Værøy skole</i>.',
+    ex:[{ok:1,h:'en fiskebåt'},{ok:0,h:'en <b class="x">fiske båt</b>'},{ok:1,h:'en rød bil'}],
+    tip:'Spør deg selv: er det en ny slags ting? En fiskebåt er en slags båt. En rød bil er bare en bil som er rød.' },
+  how:'Klikk i luken mellom to ord som skal skrives sammen. Skal alt stå hver for seg, sender du inn som den er.',
+  recap:'To ord som blir ett nytt ord, skrives sammen. Ord som beskriver (rød bil) og navn (Værøy skole) står hver for seg.',
+  whyYes:'Ord som blir ett nytt ord, skrives sammen.',
+  whyNo:'Alt skal stå hver for seg.',
+  items:[
+   {t:'Pappa kjøpte en ny fiske+båt.'},
+   {t:'Vi spiste sjokolade+kake på fødselsdagen.'},
+   {t:'Ida har fått en ny mobil+telefon.'},
+   {t:'Jeg trenger en kaffe+kopp.'},
+   {t:'På Værøy bor det mange lunde+fugler.'},
+   {t:'Hun jobber på Værøy skole.', why:'Skolenavn skrives med mellomrom: «Værøy skole».'},
+   {t:'Vi gikk en lang tur i fjellet.', why:'«Lang» beskriver turen. Det blir ikke ett nytt ord.'},
+   {t:'Jeg glemte tann+børsten hjemme.'},
+   {t:'Mamma lager alltid gode fiske+kaker.'},
+   {t:'Det var en vakker sol+nedgang over havet.'},
+   {t:'Jeg ser ut av kjøkken+vinduet.'},
+   {t:'Gutten spilte fotball i skole+gården.'},
+   {t:'Gamle Per har en rød bil.', why:'«Gamle Per» er et navn, og «rød» beskriver bilen. Alt står hver for seg.'}
+  ]},
+{ name:'Andre tegn', cat:'Andre tegn', type:'mc', flavor:'«Det finnes faktisk andre tegn enn komma,» sier utgiveren.',
+  rule:{ bullets:[
+      '<b>?</b> når noen spør om noe. Men «Hun spurte om …» får punktum.',
+      '<b>!</b> når noen roper eller utbryter noe.',
+      '<b>:</b> foran en liste, når det som står før er en hel setning.',
+      'Når noen sier noe: «Jeg kommer,» sa Ola. <small>(komma inni gåseøynene, liten bokstav på «sa»)</small>',
+      'Navn som slutter på s: <i>Lars’ bil</i>. Ellers bare -s: <i>Olas sykkel</i>.',
+      'Tall og ord: <i>5-åring</i>.' ] },
+  how:'Trykk på alternativet som er riktig skrevet.',
+  recap:'? etter spørsmål · ! på utrop · : før en liste · «Jeg kommer,» sa Ola. · Lars’ bil og Olas sykkel · 5-åring',
+  items:[
+   {q:'Hvilken setning er riktig?', o:['Hvor mange torsk fikk du?','Hvor mange torsk fikk du.','Hvor mange torsk fikk du!'], why:'Når noen spør, bruker vi spørsmålstegn.'},
+   {q:'Hvilken setning er riktig skrevet?', o:['«Stopp!» ropte vakta.','«Stopp!», ropte vakta.','«Stopp.» ropte vakta.'], why:'Etter utropstegn kommer det ikke komma, og «ropte» får liten bokstav.'},
+   {q:'Hvilken setning er riktig?', o:['Du trenger tre ting til turen: lue, votter og skjerf.','Du trenger tre ting til turen; lue, votter og skjerf.','Du trenger tre ting til turen. lue, votter og skjerf.'], why:'Kolon (:) står foran en liste, når det som står før er en hel setning.'},
+   {q:'Hvilken setning er riktig?', o:['«Jeg kommer snart,» sa Ola.','«Jeg kommer snart.» sa Ola.','«Jeg kommer snart» sa Ola.'], why:'Komma står inni gåseøynene, og «sa» får liten bokstav.'},
+   {q:'Hvilken setning er riktig?', o:['Hun spurte om jeg ville bli med.','Hun spurte om jeg ville bli med?','Hun spurte om jeg ville bli med!'], why:'«Hun spurte om …» gjengir bare et spørsmål. Da blir det punktum.'},
+   {q:'Hvilken setning er riktig?', o:['«Hvor skal du?» ropte hun.','«Hvor skal du,» ropte hun.','«Hvor skal du.» ropte hun.'], why:'Spørsmålstegnet blir stående, uten komma, og «ropte» får liten bokstav.'},
+   {q:'Hvilken skrivemåte er riktig?', o:['Lars’ bil','Lars bil','Lars’s bil'], why:'Navn som slutter på s får bare en apostrof: Lars’ bil.'},
+   {q:'Hvilken skrivemåte er riktig?', o:['Olas sykkel','Ola’s sykkel','Olas’ sykkel'], why:'Ellers får navnet bare -s, uten apostrof: Olas sykkel.'},
+   {q:'Hvilken setning har riktig stor bokstav?', o:['Han kom hjem. Så spiste han middag.','Han kom hjem. så spiste han middag.','han kom hjem. Så spiste han middag.'], why:'Ny setning starter med stor bokstav.'},
+   {q:'Hvilken skrivemåte er riktig?', o:['en 5-åring','en 5 åring','en 5åring'], why:'Tall og ord skrives sammen med bindestrek: 5-åring.'}
+  ]},
+{ name:'Liv eller død', cat:'Mening', type:'mc', flavor:'«Siste utgave,» hvisker utgiveren. «Ett tegn kan avgjøre hvem som blir spist.»',
+  rule:{ text:'Ett lite tegn kan endre hele meningen. Les nøye, og velg setningen som sier det du <i>vil</i> si.' },
+  how:'Les situasjonen og trykk på setningen som passer.',
+  recap:'Ett komma kan flytte hele meningen, så tenk deg om!',
+  items:[
+   {q:'Mamma står ved bordet. Maten er klar, og du vil at hun skal sette seg og spise. Hva skriver du på lappen?', o:['Spis, mamma!','Spis mamma!'], why:'Komma viser at «mamma» er den du snakker til. Uten komma er det mamma som blir spist!'},
+   {q:'Du vil spørre bestemor om dere kan begynne å spise.', o:['Skal vi spise, bestemor?','Skal vi spise bestemor?'], why:'Med komma snakker du <i>til</i> bestemor. Uten komma skal dere spise henne.'},
+   {q:'Du roper til Per at han må komme og hjelpe deg.', o:['Hjelp, Per!','Hjelp Per!'], why:'Med komma ber du Per om hjelp. Uten komma er det Per som trenger hjelp.'},
+   {q:'Du vil si at det er hunden som spiser, men ikke katten.', o:['Hunden spiser, ikke katten.','Hunden spiser ikke katten.'], why:'Med komma spiser hunden, men ikke katten. Uten komma spiser ikke hunden katten. Det er bra for katten!'},
+   {q:'Du inviterte <i>tre</i> personer: læreren, Ola og Per.', o:['Vi inviterte læreren, Ola og Per.','Vi inviterte læreren Ola og Per.'], why:'Med komma er det tre personer. Uten komma er «læreren Ola» én person, og da er det bare to.'}
+  ]}
+];
+
+/* ---- Gjenkjenningsutgaver (ingen komma ennå) ---- */
+const REC_LS = { name:'Kjenn igjen leddsetninger', cat:'Leddsetninger', type:'mc', fixed:true, flavor:'',
+  lead:'Kan dette stå alene som en setning?',
+  o:['Leddsetning (kan ikke stå alene)','Helsetning (kan stå alene)'],
+  rule:{ text:'En <b>leddsetning</b> kan <b>ikke</b> stå alene, for den gir ikke mening på egen hånd. Den starter ofte med småord som <i>når, hvis, fordi, selv om, mens, da, siden, etter at</i>. En <b>helsetning</b> kan stå alene.',
+    ex:[{ok:2,h:'«Når sola går ned» <small>kan ikke stå alene: leddsetning</small>'},{ok:2,h:'«Sola går ned» <small>kan stå alene: helsetning</small>'}] },
+  how:'Trykk på riktig alternativ.',
+  recap:'Leddsetning: kan ikke stå alene (når, hvis, fordi …). Helsetning: kan stå alene.',
+  items:[
+   {q:'Når sola går ned', c:0, why:'Starter med «når» og gir ikke mening alene: leddsetning.'},
+   {q:'Hvis det regner', c:0, why:'Starter med «hvis» og gir ikke mening alene: leddsetning.'},
+   {q:'Fordi han var sliten', c:0, why:'Starter med «fordi» og gir ikke mening alene: leddsetning.'},
+   {q:'Selv om det blåste kraftig', c:0, why:'Starter med «selv om» og gir ikke mening alene: leddsetning.'},
+   {q:'Mens vi ventet på ferga', c:0, why:'Starter med «mens» og gir ikke mening alene: leddsetning.'},
+   {q:'Etter at vi hadde spist', c:0, why:'Starter med «etter at» og gir ikke mening alene: leddsetning.'},
+   {q:'Siden det var så sent', c:0, why:'Starter med «siden» og gir ikke mening alene: leddsetning.'},
+   {q:'Da det ble mørkt', c:0, why:'Starter med «da» og gir ikke mening alene: leddsetning.'},
+   {q:'Sola går ned', c:1, why:'En hel tanke som kan stå alene: helsetning.'},
+   {q:'Det regner', c:1, why:'En hel tanke som kan stå alene: helsetning.'},
+   {q:'Han var sliten', c:1, why:'En hel tanke som kan stå alene: helsetning.'},
+   {q:'Vi ventet på ferga', c:1, why:'En hel tanke som kan stå alene: helsetning.'},
+   {q:'Det ble mørkt', c:1, why:'En hel tanke som kan stå alene: helsetning.'},
+   {q:'Vi hadde spist', c:1, why:'En hel tanke som kan stå alene: helsetning.'}
+  ]};
+const REC_HS = { name:'Kjenn igjen helsetninger', cat:'Helsetninger', type:'mc', fixed:true, flavor:'',
+  lead:'Hvor mange helsetninger er det her?',
+  o:['Én helsetning','To helsetninger'],
+  rule:{ text:'En <b>helsetning</b> har et <b>subjekt</b> (den som gjør noe) og et verb (det som blir gjort). Finn den eller dem som gjør noe. Én som gjør noe betyr én helsetning. To som gjør noe betyr to helsetninger.',
+    ex:[{ok:2,h:'Mamma lager mat og dekker bordet. <small>bare mamma: én</small>'},{ok:2,h:'Mamma lager mat og pappa dekker bordet. <small>mamma og pappa: to</small>'}] },
+  how:'Trykk på riktig alternativ.',
+  recap:'Finn dem som gjør noe. Én som gjør noe: én helsetning. To som gjør noe: to helsetninger.',
+  items:[
+   {q:'Mamma lager mat og pappa dekker bordet.', c:1, why:'Mamma lager mat, og pappa dekker bordet. To som gjør noe: to helsetninger.'},
+   {q:'Hunden bjeffet og katten klatret opp i treet.', c:1, why:'Hunden bjeffet, og katten klatret. To som gjør noe: to helsetninger.'},
+   {q:'Vi kan gå på kino eller vi kan bli hjemme.', c:1, why:'«Vi kan gå» og «vi kan bli». To som gjør noe: to helsetninger.'},
+   {q:'Elevene leste og læreren gikk rundt i klasserommet.', c:1, why:'Elevene leste, og læreren gikk rundt. To som gjør noe: to helsetninger.'},
+   {q:'Båten la fra kai og alle på dekk vinket farvel.', c:1, why:'Båten la fra kai, og alle på dekk vinket. To som gjør noe: to helsetninger.'},
+   {q:'Jeg tar bussen eller jeg går hjem.', c:1, why:'«Jeg tar» og «jeg går». To som gjør noe: to helsetninger.'},
+   {q:'Mamma lager mat og dekker bordet.', c:0, why:'Bare mamma gjør begge tingene. Én helsetning.'},
+   {q:'Hunden bjeffet og løp ut i hagen.', c:0, why:'Bare hunden gjør begge tingene. Én helsetning.'},
+   {q:'Vi kan gå på kino eller bli hjemme.', c:0, why:'Bare «vi» gjør begge tingene. Én helsetning.'},
+   {q:'Hun smilte og vinket til oss.', c:0, why:'Bare «hun» gjør begge tingene. Én helsetning.'},
+   {q:'Ida leste en bok og drakk te.', c:0, why:'Bare Ida gjør begge tingene. Én helsetning.'},
+   {q:'Katten sov og drømte om fisk.', c:0, why:'Bare katten gjør begge tingene. Én helsetning.'}
+  ]};
+
+/* Rekkefølge: komma først, så gjenkjenning, så komma mellom setninger */
+const LEVELS = [BASE[0], BASE[1], BASE[2], REC_LS, REC_HS, BASE[4], BASE[3], BASE[5], BASE[6], BASE[7], BASE[8], BASE[9]];
+const IDX_INTRO = 9;  // fra og med denne utgaven vises en introside
+
+/* ============================================================
+   Hjelpere
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const SCREENS = ['front','learn','task','end','career','rules'];
+let CUR = 'front', rulesPrev = 'front';
+function show(id){
+  CUR = id;
+  SCREENS.forEach(s => $('#s-' + s).classList.toggle('hidden', s !== id));
+  $('#hud').classList.toggle('hidden', id !== 'task');
+  window.scrollTo({top:0});
+}
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function parseComma(t){
+  const toks = t.split(' ');
+  const words = toks.map(x => x.replace(/,$/, ''));
+  const corr = new Set();
+  toks.forEach((x, i) => { if (/,$/.test(x)) corr.add(i); });
+  return { words, corr };
+}
+function parseJoin(t){
+  const words = [], corr = new Set();
+  t.split(' ').forEach(tok => {
+    const parts = tok.split('+');
+    parts.forEach((p, k) => { words.push(p); if (k < parts.length - 1) corr.add(words.length - 1); });
+  });
+  return { words, corr };
+}
+const isTrap = (lv, it) => lv.type === 'comma' ? parseComma(it.t).corr.size === 0 : lv.type === 'join' ? parseJoin(it.t).corr.size === 0 : false;
+function pickItems(lv){
+  const all = lv.items;
+  if (all.length <= PLAY) return shuffle(all);
+  if (lv.fixed) {
+    const a = shuffle(all.filter(i => i.c === 0)), b = shuffle(all.filter(i => i.c !== 0));
+    const first = Math.random() < .5 ? [a, b] : [b, a];
+    return shuffle(first[0].slice(0, 4).concat(first[1].slice(0, PLAY - 4)));
+  }
+  const traps = all.filter(i => isTrap(lv, i));
+  let chosen = [];
+  if (traps.length) chosen.push(shuffle(traps)[0]);
+  const pool = shuffle(all.filter(i => !chosen.includes(i)));
+  return shuffle(chosen.concat(pool.slice(0, PLAY - chosen.length)));
+}
+
+/* ---- tilstand ---- */
+const T = {
+  score: 0, bestStreak: 0, teacher: false, learnB: false, learnC: false,
+  seen: LEVELS.map(() => false),
+  passed: LEVELS.map(() => false), played: LEVELS.map(() => false),
+  right: LEVELS.map(() => 0), total: LEVELS.map(() => 0)
+};
+let G = null;
+const rankIdx = () => Math.min(T.passed.filter(Boolean).length, RANKS.length - 1);
+
+/* ---- regelkort ---- */
+function ruleHTML(i){
+  const r = LEVELS[i].rule;
+  let h = '';
+  if (r.text) h += '<p class="measure">' + r.text + '</p>';
+  if (r.bullets) h += '<ul>' + r.bullets.map(b => '<li>' + b + '</li>').join('') + '</ul>';
+  if (r.ex) r.ex.forEach(e => { const k = e.ok === 2 ? ['nu','▸'] : e.ok ? ['ok','✓'] : ['no','✗']; h += '<div class="ex ' + k[0] + '"><span class="mk">' + k[1] + '</span><span>' + e.h + '</span></div>'; });
+  if (r.tip) h += '<p class="tip">' + r.tip + '</p>';
+  return h;
+}
+
+/* ============================================================
+   Sidevender (gjennomgang, lærerunde, introer)
+   ============================================================ */
+function pager({ badge, pages, doneLabel, onDone }){
+  let k = 0;
+  const s = $('#s-learn');
+  function draw(){
+    s.innerHTML = '';
+    if (badge) s.appendChild(el('div','badge', badge));
+    if (pages.length > 1) {
+      const d = el('div','dots');
+      pages.forEach((_, i) => d.appendChild(el('i', i === k ? 'on' : '')));
+      s.appendChild(d);
+    }
+    s.appendChild(el('div','page', pages[k]));
+    const nav = el('div','navrow');
+    const back = el('button','btn ghost','← Tilbake');
+    back.onclick = () => { k--; draw(); window.scrollTo({top:0}); };
+    if (k === 0) back.style.visibility = 'hidden';
+    const next = el('button','btn', k === pages.length - 1 ? doneLabel : 'Neste →');
+    next.onclick = () => { if (k === pages.length - 1) onDone(); else { k++; draw(); window.scrollTo({top:0}); } };
+    nav.appendChild(back); nav.appendChild(next);
+    s.appendChild(nav);
+  }
+  draw();
+  show('learn');
+}
+
+function startLearnA(){
+  const pages = [
+    '<div class="kicker">Gjennomgang</div><h2 class="hl">Ett komma kan redde Ola</h2>' +
+    '<div class="box"><div class="ex ok"><span class="mk">✓</span><span>La oss spise<b>,</b> Ola!</span></div>' +
+    '<div class="ex no"><span class="mk">✗</span><span>La oss spise Ola!</span></div></div>' +
+    '<p class="measure">Komma hjelper den som leser. Først går vi gjennom reglene, så får du jobben som redaktør.</p>',
+    '<div class="kicker">Gjennomgang</div><h2 class="hl">Slik fungerer jobben</h2>' +
+    '<div class="box"><ul><li><b>Klikk i luken</b> etter et ord for å sette komma.</li>' +
+    '<li>Trykk <b>«Send til trykken»</b> når du er ferdig.</li>' +
+    '<li>Hver <b>utgave</b> er en runde med flere <b>saker</b> (oppgaver).</li>' +
+    '<li>Riktig svar gir <b>poeng</b>. Feil svar koster en rød blyant <span style="color:var(--red)">✎</span>. Du har tre blyanter i hver utgave.</li></ul></div>' +
+    '<p class="hint">Du kan åpne «Regler» når som helst underveis.</p>',
+    '<div class="kicker">Gjennomgang · første regel</div><h2 class="hl">' + LEVELS[0].name + '</h2><div class="box">' + ruleHTML(0) + '</div>'
+  ];
+  pager({ badge:'Gjennomgang (ingen poeng)', pages, doneLabel:'Start jobben →', onDone: () => { T.seen[0] = true; startLevel(0); } });
+}
+/* Lærerunde 1: kjenn igjen leddsetning og helsetning (ingen poeng) */
+function startLearnB(){
+  const pages = [1,2].map((i, n) =>
+    '<div class="kicker">Lærerunde · del 1 av 2 · regel ' + (n + 1) + ' av 2</div><h2 class="hl">' + LEVELS[i].name + '</h2><div class="box">' + ruleHTML(i) + '</div>').concat([
+    '<div class="kicker">Lærerunde · del 1 av 2</div><h2 class="hl">Leddsetning eller helsetning?</h2>' +
+    '<div class="box"><p class="measure" style="margin-top:0">Før du kan sette komma mellom setninger, må du se hva slags setninger du har. Spør deg selv:</p>' +
+    '<div class="ex nu"><span class="mk">▸</span><span><b>Kan det stå alene?</b> Da er det en <b>helsetning</b>. <small>Sola går ned.</small></span></div>' +
+    '<div class="ex nu"><span class="mk">▸</span><span><b>Kan det ikke stå alene?</b> Da er det en <b>leddsetning</b>. <small>Når sola går ned</small></span></div></div>',
+    '<div class="kicker">Lærerunde · del 1 av 2</div><h2 class="hl">Småord som starter leddsetninger</h2>' +
+    '<div class="box"><p class="measure" style="margin-top:0">Disse småordene gjør at setningen ikke kan stå alene:</p>' +
+    '<p class="phrase" style="margin:6px 0"><i>når · hvis · fordi · selv om · mens · da · siden · etter at</i></p>' +
+    '<div class="ex nu"><span class="mk">▸</span><span>«Fordi han var sliten» <small>mangler noe: leddsetning</small></span></div>' +
+    '<div class="ex nu"><span class="mk">▸</span><span>«Han var sliten» <small>hel tanke: helsetning</small></span></div></div>',
+    '<div class="kicker">Lærerunde · del 1 av 2</div><h2 class="hl">Så mange helsetninger er det</h2>' +
+    '<div class="box"><p class="measure" style="margin-top:0">Finn <b>subjektet</b>, altså den som gjør noe. Én som gjør noe betyr én helsetning. To som gjør noe betyr to helsetninger.</p>' +
+    '<div class="ex nu"><span class="mk">▸</span><span>Mamma lager mat og dekker bordet. <small>bare mamma: én</small></span></div>' +
+    '<div class="ex nu"><span class="mk">▸</span><span>Mamma lager mat og pappa dekker bordet. <small>mamma og pappa: to</small></span></div></div>' +
+    '<p class="hint">Etter reglene om «men» og «hei» får du øve på å kjenne igjen setningene. Komma mellom setninger kommer senere.</p>'
+  ]);
+  pager({ badge:'Lærerunde (ingen poeng)', pages, doneLabel:'Til jobben →', onDone: () => { T.learnB = true; [1,2,3,4].forEach(i => T.seen[i] = true); startLevel(1); } });
+}
+/* Lærerunde 2: komma mellom setninger og andre kommaregler (ingen poeng) */
+function startLearnC(){
+  const idx = [5,6,7,8];
+  const pages = idx.map((i, n) =>
+    '<div class="kicker">Lærerunde · del 2 av 2 · regel ' + (n + 1) + ' av ' + idx.length + '</div><h2 class="hl">' + LEVELS[i].name + '</h2><div class="box">' + ruleHTML(i) + '</div>');
+  pager({ badge:'Lærerunde (ingen poeng)', pages, doneLabel:'Til jobben →', onDone: () => { T.learnC = true; idx.forEach(i => T.seen[i] = true); startLevel(5); } });
+}
+function renderIntro(){
+  const lv = LEVELS[G.lv];
+  const page = '<div class="kicker">Utgave ' + (G.lv + 1) + ' av ' + LEVELS.length + ' · ' + RANKS[rankIdx()] + '</div><h2 class="hl">' + lv.name + '</h2>' +
+    (lv.flavor ? '<p class="flavor">' + lv.flavor + '</p>' : '') +
+    '<div class="box"><div class="boxhead">Regel</div>' + ruleHTML(G.lv) + '</div><p class="hint">' + lv.how + '</p>';
+  pager({ badge:null, pages:[page], doneLabel:'Til redaksjonen →', onDone: nextQuestion });
+}
+
+/* ---- gå til riktig sted ---- */
+function goLevel(i){
+  if (i === 0 && !T.seen[0]) return startLearnA();
+  if (i === 1 && !T.learnB) return startLearnB();
+  if (i === 5 && !T.learnC) return startLearnC();
+  startLevel(i);
+}
+function startLevel(i){
+  G = { lv: i, queue: pickItems(LEVELS[i]), i: 0, lives: MAXLIVES, lvlScore: 0, streak: 0, right: 0, answered: false, cur: null };
+  T.seen[i] = true;
+  if (i >= IDX_INTRO) renderIntro(); else nextQuestion();
+}
+
+/* ============================================================
+   Forside + lærerlås
+   ============================================================ */
+function maskedInput(onChange){
+  const inp = el('input');
+  inp.type = 'text'; inp.id = 'pk';
+  inp.setAttribute('autocomplete','off'); inp.setAttribute('autocapitalize','off');
+  inp.setAttribute('autocorrect','off'); inp.setAttribute('spellcheck','false');
+  inp.setAttribute('data-lpignore','true'); inp.setAttribute('data-form-type','other');
+  inp.name = 'pk' + Math.random().toString(36).slice(2);
+  inp.placeholder = 'kun for ansatte';
+  let buf = '';
+  inp.addEventListener('input', () => {
+    const v = inp.value;
+    const typed = v.replace(/•/g, '');
+    const dots = v.length - typed.length;
+    if (!typed) buf = buf.slice(0, dots);        // sletting
+    else buf = buf.slice(0, dots) + typed;        // nye tegn (også ved erstatning/liming)
+    inp.value = '•'.repeat(buf.length);          // skjules før noe rekker å tegnes
+    onChange(buf, inp);
+  });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') onChange(buf, inp); });
+  inp.addEventListener('copy', e => e.preventDefault());
+  inp.addEventListener('cut', e => e.preventDefault());
+  return inp;
+}
+
+const COMMA_SVG =
+'<svg viewBox="0 0 240 150" role="img" aria-label="Tegning av et komma som stikker av med en sekk" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#15110a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
+'<g stroke-width="2.5"><path d="M18 52h34M8 70h40M22 88h30"/></g>' +
+'<circle cx="112" cy="52" r="32" fill="#15110a"/>' +
+'<path d="M132 76C146 106 124 128 90 138C108 118 108 100 94 78Z" fill="#15110a"/>' +
+'<g stroke="none"><rect x="90" y="40" width="20" height="14" rx="4" fill="#f1e6c9"/><rect x="114" y="40" width="20" height="14" rx="4" fill="#f1e6c9"/></g>' +
+'<path d="M110 47h4" stroke="#f1e6c9"/>' +
+'<circle cx="102" cy="48" r="3.5" fill="#15110a" stroke="none"/><circle cx="126" cy="48" r="3.5" fill="#15110a" stroke="none"/>' +
+'<path d="M104 66q9 7 18 0" stroke="#f1e6c9"/>' +
+'<path d="M96 100l-26 22M70 122l-10 -2M104 104l10 26M114 130l12 2" stroke-width="4"/>' +
+'<path d="M128 22q22-20 52-12" /><path d="M150 12l-2 14M166 14l-1 16"/>' +
+'<g transform="translate(168 66)"><path d="M0 18q-6 40 24 44q32 0 28-44q-8-14-26-14q-20 0-26 14Z" fill="#cdb98a"/><path d="M8 16q18 8 36 0" /><path d="M26 4v10"/>' +
+'<text x="26" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#15110a" stroke="none">, , , ,</text></g>' +
+'<path d="M128 84l40 -6" stroke-width="2.5"/>' +
+'</svg>';
+
+function renderFront(){
+  const s = $('#s-front');
+  s.innerHTML = '';
+  s.appendChild(el('div','kicker','Ekstranummer · Nyhet fra redaksjonen'));
+  s.appendChild(el('h2','hl','Alle kommaene er borte!'));
+  s.appendChild(el('p','ingress measure','Korrekturleseren stakk av i natt, og tok kommaene med seg. Nå mangler Kysttidende en redaktør. Det er deg.'));
+  s.appendChild(el('p','measure','Trykkpressa går snart. Du skal sette komma der de hører hjemme og skrive sammen det som hører sammen. Hvor mange utgaver rekker du?'));
+
+  const poster = el('div','poster');
+  poster.innerHTML = COMMA_SVG + '<div><h3>Etterlyst</h3><p>Ett komma, ca. 3 mm. Mistenkt for å ha tatt med seg <i>alle</i> kommaene. Sist sett løpende mot Bodø.</p></div>';
+  s.appendChild(poster);
+
+  const mini = el('div','mini');
+  mini.innerHTML = '<div><b>Værvarsel</b>Kuling av særskriving i kveld. Lokalt kraftige byger av «men».</div>' +
+                   '<div><b>Annonse</b>Selges: ett semikolon, helt ubrukt. Ingen har turt.</div>';
+  s.appendChild(mini);
+
+  const row = el('div','row');
+  const go = el('button','btn big','Ta over redaksjonen →');
+  go.onclick = () => goLevel(T.passed.indexOf(false) === -1 ? 0 : Math.max(0, T.passed.indexOf(false)));
+  row.appendChild(go);
+  if (T.seen.some(Boolean)) {
+    const rb = el('button','btn ghost','Regler');
+    rb.onclick = openRules;
+    row.appendChild(rb);
+  }
+  s.appendChild(row);
+
+  if (T.teacher) {
+    const box = el('div','box');
+    box.innerHTML = '<div class="boxhead">Lærermeny</div>';
+    const j = el('div','jump');
+    const add = (label, fn) => { const b = el('button','btn ghost', label); b.onclick = fn; j.appendChild(b); };
+    add('Gjennomgang', startLearnA);
+    add('Lærerunde 1', startLearnB);
+    add('Lærerunde 2', startLearnC);
+    add('Regler', openRules);
+    LEVELS.forEach((lv, i) => add((i + 1) + '. ' + lv.name, () => {
+      for (let k = 0; k <= Math.min(i, IDX_INTRO - 1); k++) T.seen[k] = true;
+      if (i >= 1) T.learnB = true;
+      if (i >= 5) T.learnC = true;
+      startLevel(i);
+    }));
+    box.appendChild(j);
+    const lock = el('button','btn ghost','Lås menyen');
+    lock.style.marginTop = '12px';
+    lock.onclick = () => { T.teacher = false; renderFront(); };
+    box.appendChild(lock);
+    s.appendChild(box);
+  } else {
+    const press = el('div','press');
+    press.innerHTML = '<label for="pk">Pressekort</label>';
+    press.appendChild(maskedInput((code, inp) => {
+      if (code.length >= 5 && cyrb53(code) === CODE_HASH) { T.teacher = true; renderFront(); }
+    }));
+    s.appendChild(press);
+  }
+  show('front');
+}
+
+/* ============================================================
+   Regelbok
+   ============================================================ */
+function openRules(){
+  if (CUR === 'rules') return;
+  rulesPrev = CUR;
+  const s = $('#s-rules');
+  s.innerHTML = '<div class="kicker">Ingen poeng · bare lesing</div><h2 class="hl">Regelboka</h2>';
+  const seen = LEVELS.map((_, i) => i).filter(i => T.seen[i]);
+  const rb = el('div','rb');
+  (seen.length ? seen : [0]).forEach(i => {
+    rb.appendChild(el('h3', null, LEVELS[i].name));
+    rb.appendChild(el('div','box', ruleHTML(i)));
+  });
+  s.appendChild(rb);
+  const row = el('div','row');
+  const back = el('button','btn','← Tilbake');
+  back.onclick = () => show(rulesPrev);
+  row.appendChild(back);
+  s.appendChild(row);
+  show('rules');
+}
+
+/* ============================================================
+   Oppgaver
+   ============================================================ */
+function updateHud(){
+  const lv = LEVELS[G.lv];
+  $('#hLevel').textContent = 'Utgave ' + (G.lv + 1) + ': ' + lv.name;
+  $('#hSak').textContent = 'Sak ' + Math.min(G.i + 1, G.queue.length) + ' av ' + G.queue.length;
+  let p = '';
+  for (let k = 0; k < MAXLIVES; k++) p += '<span class="' + (k < G.lives ? '' : 'lost') + '">✎</span>';
+  $('#hLives').innerHTML = p;
+  $('#hLives').setAttribute('aria-label', G.lives + ' røde blyanter igjen');
+  $('#hScore').textContent = T.score;
+  $('#hStreak').textContent = G.streak;
+}
+
+function nextQuestion(){
+  if (G.i >= G.queue.length) return endLevel(true);
+  const lv = LEVELS[G.lv];
+  const item = G.queue[G.i];
+  G.cur = item; G.answered = false;
+  updateHud();
+  const s = $('#s-task');
+  s.innerHTML = '';
+
+  const head = el('div','taskhead');
+  head.innerHTML = '<span class="kicker">Sak ' + (G.i + 1) + ' av ' + G.queue.length + '</span><span class="byline">Av redaktøren (deg)</span>';
+  s.appendChild(head);
+  s.appendChild(el('h2','hl small', lv.type === 'comma' ? 'Sett inn komma' : lv.type === 'join' ? 'Skriv sammen det som hører sammen' : lv.fixed ? 'Kjenn igjen setningen' : 'Velg riktig'));
+
+  const rc = el('details','recap');
+  rc.open = G.i === 0;
+  rc.innerHTML = '<summary>Regel</summary><p>' + lv.recap + '</p>';
+  s.appendChild(rc);
+
+  const clip = el('div','clip');
+  s.appendChild(clip);
+  const verdict = el('div');
+
+  if (lv.type === 'mc') {
+    if (lv.lead) clip.appendChild(el('p','lead', lv.lead));
+    clip.appendChild(el('p', lv.fixed ? 'q phrase' : 'q', item.q));
+    const opts = el('div','opts');
+    const order = lv.fixed
+      ? lv.o.map((t, idx) => ({ t, ok: idx === item.c }))
+      : shuffle(item.o.map((t, idx) => ({ t, ok: idx === 0 })));
+    order.forEach((o, idx) => {
+      const b = el('button','opt');
+      b.innerHTML = '<span class="l">' + String.fromCharCode(65 + idx) + '</span><span>' + esc(o.t) + '</span>';
+      b.onclick = () => answerMC(order, idx, opts, verdict);
+      opts.appendChild(b);
+    });
+    s.appendChild(opts);
+    s.appendChild(verdict);
+  } else {
+    const P = lv.type === 'comma' ? parseComma(item.t) : parseJoin(item.t);
+    const sel = new Set();
+    const sent = el('div','sentence' + (lv.type === 'join' ? ' jm' : ''));
+    const wspans = [], gaps = [], toks = [];
+    P.words.forEach((w, i) => {
+      const tok = el('span','tok');
+      const ws = el('span','w'); ws.textContent = w;
+      tok.appendChild(ws); wspans.push(ws); toks.push(tok);
+      if (i < P.words.length - 1) {
+        const g = el('button','gap','&#8203;');
+        g.type = 'button';
+        g.setAttribute('aria-label', lv.type === 'comma' ? 'Komma etter «' + w + '»' : 'Skriv «' + w + '» og «' + P.words[i + 1] + '» sammen');
+        g.setAttribute('aria-pressed','false');
+        g.onclick = () => { if (G.answered) return; if (sel.has(i)) sel.delete(i); else sel.add(i); paint(); };
+        tok.appendChild(g); gaps.push(g);
+      }
+      sent.appendChild(tok);
+    });
+    function paint(){
+      gaps.forEach((g, i) => {
+        const on = sel.has(i);
+        g.classList.toggle('on', on);
+        g.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (lv.type === 'comma') g.textContent = on ? ',' : '​';
+        else toks[i].classList.toggle('jon', on);
+      });
+      if (lv.type === 'join') {
+        wspans.forEach(w => w.classList.remove('joinL','joinR'));
+        gaps.forEach((g, i) => { if (sel.has(i)) { wspans[i].classList.add('joinL'); wspans[i + 1].classList.add('joinR'); } });
+      }
+    }
+    clip.appendChild(sent);
+    s.appendChild(el('p','hint', lv.type === 'comma' ? 'Klikk i luken etter et ord. Trenger den ikke komma, send inn som den er.' : 'Klikk i luken mellom to ord. Skal alt stå hver for seg, send inn som den er.'));
+    const row = el('div','row split');
+    const chk = el('button','btn','Send til trykken');
+    const rst = el('button','btn ghost','Nullstill');
+    rst.onclick = () => { if (!G.answered) { sel.clear(); paint(); } };
+    chk.onclick = () => {
+      if (G.answered) return;
+      G.answered = true;
+      chk.disabled = true; rst.disabled = true;
+      gaps.forEach(g => g.disabled = true);
+      gradeMark(lv, item, P, sel, gaps, wspans, verdict);
+    };
+    row.appendChild(rst); row.appendChild(chk);
+    s.appendChild(row);
+    s.appendChild(verdict);
+  }
+  show('task');
+}
+
+function gradeMark(lv, item, P, sel, gaps, wspans, verdict){
+  let miss = 0, extra = 0;
+  gaps.forEach((g, i) => {
+    const on = sel.has(i), cor = P.corr.has(i);
+    g.classList.remove('on');
+    if (lv.type === 'comma') {
+      if (on && cor) { g.classList.add('ok'); g.textContent = ','; }
+      else if (on && !cor) { g.classList.add('extra'); g.textContent = ','; extra++; }
+      else if (!on && cor) { g.classList.add('miss'); g.textContent = ','; miss++; }
+    } else {
+      const cls = on && cor ? 'r-ok' : on && !cor ? 'r-extra' : !on && cor ? 'r-miss' : '';
+      if (cls) { wspans[i].classList.add(cls); wspans[i + 1].classList.add(cls); }
+      if (on && !cor) extra++; else if (!on && cor) miss++;
+    }
+  });
+  const ok = miss === 0 && extra === 0;
+  const fac = lv.type === 'comma'
+    ? esc(item.t).replace(/,/g, '<b>,</b>')
+    : item.t.split(' ').map(tok => tok.includes('+') ? '<u>' + esc(tok.replace(/\+/g,'')) + '</u>' : esc(tok)).join(' ');
+  const why = item.why || (P.corr.size ? lv.whyYes : lv.whyNo) || '';
+  let msg = '';
+  if (!ok) {
+    const parts = [];
+    if (lv.type === 'comma') {
+      if (miss) parts.push(miss === 1 ? 'ett komma mangler' : miss + ' komma mangler');
+      if (extra) parts.push(extra === 1 ? 'ett komma for mye' : extra + ' komma for mye');
+    } else {
+      if (miss) parts.push(miss === 1 ? 'ett ordpar skulle vært skrevet sammen' : miss + ' ordpar skulle vært skrevet sammen');
+      if (extra) parts.push(extra === 1 ? 'ett ordpar skal stå hver for seg' : extra + ' ordpar skal stå hver for seg');
+    }
+    const t = parts.join(' · ');
+    msg = '<p>' + t.charAt(0).toUpperCase() + t.slice(1) + '.</p>';
+  }
+  finishAnswer(ok, verdict, msg + (why ? '<p>' + why + '</p>' : '') + '<div class="facit">Riktig: ' + fac + '</div>');
+}
+
+function answerMC(order, idx, opts, verdict){
+  if (G.answered) return;
+  G.answered = true;
+  const btns = opts.querySelectorAll('.opt');
+  order.forEach((o, k) => { btns[k].disabled = true; if (o.ok) btns[k].classList.add('right'); });
+  const ok = order[idx].ok;
+  if (!ok) btns[idx].classList.add('wrong');
+  finishAnswer(ok, verdict, '<p>' + G.cur.why + '</p>');
+}
+
+function finishAnswer(ok, verdict, bodyHtml){
+  T.total[G.lv]++; T.played[G.lv] = true;
+  let gain = 0;
+  if (ok) {
+    T.right[G.lv]++; G.right++; G.streak++;
+    gain = 10 + Math.min(G.streak - 1, 5) * 2;
+    G.lvlScore += gain; T.score += gain;
+    T.bestStreak = Math.max(T.bestStreak, G.streak);
+  } else { G.streak = 0; G.lives--; }
+  updateHud();
+  const last = G.i >= G.queue.length - 1;
+  const dead = G.lives <= 0;
+  const label = dead ? 'Pressa stopper →' : last ? 'Send utgaven til trykken →' : 'Neste sak →';
+  verdict.innerHTML = '';
+  const v = el('div','verdict ' + (ok ? 'ok' : 'bad'));
+  v.appendChild(el('div','stamp', ok ? 'Godkjent' : 'Feil'));
+  const tx = el('div','vtext');
+  tx.innerHTML = '<p><b>' + (ok ? 'Riktig!' : 'Ikke helt.') + '</b> ' + (ok ? '<span class="pts">+' + gain + ' poeng</span>' : (dead ? 'Siste blyant er brukt opp.' : 'En blyant ✎ forsvant.')) + '</p>' + bodyHtml;
+  const nb = el('button','btn',label);
+  nb.style.marginTop = '8px';
+  nb.onclick = () => { if (dead) endLevel(false); else { G.i++; nextQuestion(); } };
+  tx.appendChild(nb);
+  v.appendChild(tx);
+  verdict.appendChild(v);
+  v.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  setTimeout(() => nb.focus({ preventScroll: true }), 50);
+}
+
+/* ============================================================
+   Slutt på utgave
+   ============================================================ */
+function endLevel(passed){
+  const lv = LEVELS[G.lv];
+  if (passed) {
+    T.passed[G.lv] = true;
+    if (G.lives === MAXLIVES) { G.lvlScore += 20; T.score += 20; }
+  }
+  const s = $('#s-end');
+  s.innerHTML = '';
+  const perfect = passed && G.lives === MAXLIVES;
+  s.appendChild(el('div','kicker','Utgave ' + (G.lv + 1) + ' · ' + lv.name));
+  s.appendChild(el('div','bigstamp ' + (passed ? 'ok' : 'bad'), passed ? 'I trykken!' : 'Pressa stoppet!'));
+  if (passed) {
+    s.appendChild(el('h2','hl', PASS_HEADS[Math.floor(Math.random() * PASS_HEADS.length)]));
+    s.appendChild(el('p','flavor','Du er nå <b>' + RANKS[rankIdx()].toLowerCase() + '</b>.'));
+  } else {
+    s.appendChild(el('h2','hl','Tre feil, og pressa står stille'));
+    s.appendChild(el('p','flavor','Utgiveren sukker, men gir deg en ny sjanse.'));
+  }
+  const stats = el('div','stats');
+  stats.innerHTML =
+    '<div class="stat"><b>' + G.right + ' / ' + G.queue.length + '</b><span>Riktige</span></div>' +
+    '<div class="stat"><b>' + G.lvlScore + '</b><span>Poeng' + (perfect ? ' (inkl. 20 for feilfri)' : '') + '</span></div>' +
+    '<div class="stat"><b>' + T.score + '</b><span>Totalt</span></div>';
+  s.appendChild(stats);
+  if (!passed) {
+    const b = el('div','box');
+    b.innerHTML = '<div class="boxhead">Husk regelen</div><p>' + (lv.recap || '') + '</p>';
+    s.appendChild(b);
+  }
+  const row = el('div','row');
+  const car = el('button','btn ghost','Se karrieren min');
+  car.onclick = renderCareer;
+  if (passed && G.lv < LEVELS.length - 1) {
+    const nx = el('button','btn','Neste utgave →');
+    nx.onclick = () => goLevel(G.lv + 1);
+    row.appendChild(nx); row.appendChild(car);
+  } else if (passed) {
+    car.className = 'btn'; car.textContent = 'Se karrieren min →';
+    row.appendChild(car);
+  } else {
+    const again = el('button','btn','Prøv utgaven på nytt');
+    again.onclick = () => startLevel(G.lv);
+    const rl = el('button','btn ghost','Regler');
+    rl.onclick = openRules;
+    row.appendChild(again); row.appendChild(rl); row.appendChild(car);
+  }
+  s.appendChild(row);
+  show('end');
+}
+
+/* ============================================================
+   Karriere
+   ============================================================ */
+function renderCareer(){
+  const s = $('#s-career');
+  s.innerHTML = '';
+  const nPassed = T.passed.filter(Boolean).length;
+  const tot = T.total.reduce((a, b) => a + b, 0), rt = T.right.reduce((a, b) => a + b, 0);
+  s.appendChild(el('div','kicker','Redaktørkortet · Kysttidende'));
+  s.appendChild(el('h2','hl','Redaktørens karriere'));
+  s.appendChild(el('div','bigstamp ok', RANKS[rankIdx()]));
+  s.appendChild(el('p','flavor', nPassed === LEVELS.length
+    ? 'Helt på toppen! Utgiveren har aldri sett maken.'
+    : 'Du har fullført <b>' + nPassed + ' av ' + LEVELS.length + '</b> utgaver.'));
+  const stats = el('div','stats');
+  stats.innerHTML =
+    '<div class="stat"><b>' + T.score + '</b><span>Poeng</span></div>' +
+    '<div class="stat"><b>' + (tot ? Math.round(100 * rt / tot) : 0) + ' %</b><span>Riktige svar</span></div>' +
+    '<div class="stat"><b>' + T.bestStreak + '</b><span>Lengste serie</span></div>';
+  s.appendChild(stats);
+
+  let tb = '<table class="car"><tr><th>Utgave</th><th>Status</th><th>Riktig</th></tr>';
+  LEVELS.forEach((lv, i) => {
+    const pct = T.total[i] ? Math.round(100 * T.right[i] / T.total[i]) : null;
+    const status = T.passed[i] ? '<span style="color:var(--green)">✓ I trykken</span>' : T.played[i] ? '<span style="color:var(--red)">✗ Stoppet</span>' : '<span style="color:var(--soft)">·</span>';
+    const bar = pct == null ? '' : '<div class="bar"><i class="' + (pct < 60 ? 'low' : pct < 85 ? 'mid' : '') + '" style="width:' + pct + '%"></i></div>';
+    tb += '<tr><td>' + (i + 1) + '. ' + lv.name + '</td><td>' + status + '</td><td>' + (pct == null ? '' : pct + ' % ') + bar + '</td></tr>';
+  });
+  tb += '</table>';
+  const wrap = el('div'); wrap.innerHTML = tb; s.appendChild(wrap);
+
+  const weak = LEVELS.map((lv, i) => ({ cat: lv.cat, pct: T.total[i] ? T.right[i] / T.total[i] : null, n: T.total[i] }))
+    .filter(x => x.pct != null && x.n >= 3 && x.pct < 0.85).sort((a, b) => a.pct - b.pct).slice(0, 3);
+  if (tot) {
+    const box = el('div','box');
+    box.innerHTML = '<div class="boxhead">Utgiverens tilbakemelding</div>' + (weak.length
+      ? '<p>Øv mer på:</p><ul>' + weak.map(w => '<li><b>' + w.cat + '</b> (' + Math.round(w.pct * 100) + ' % riktig)</li>').join('') + '</ul>'
+      : '<p>Ingen svake punkter. Flott jobba!</p>');
+    s.appendChild(box);
+  }
+  const row = el('div','row');
+  const nextLv = T.passed.indexOf(false);
+  if (nextLv !== -1) {
+    const c = el('button','btn', 'Fortsett: utgave ' + (nextLv + 1) + ' →');
+    c.onclick = () => goLevel(nextLv);
+    row.appendChild(c);
+  }
+  if (T.seen.some(Boolean)) { const rl = el('button','btn ghost','Regler'); rl.onclick = openRules; row.appendChild(rl); }
+  const home = el('button','btn ghost','Forsiden');
+  home.onclick = renderFront;
+  row.appendChild(home);
+  s.appendChild(row);
+  s.appendChild(el('p','hint','Tips: Ta et skjermbilde av denne siden og vis det til læreren.'));
+  show('career');
+}
+
+$('#hQuit').onclick = () => { if (G) renderCareer(); };
+$('#hRules').onclick = openRules;
+renderFront();
+</script>
+</body>
+</html>
