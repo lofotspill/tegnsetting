@@ -257,11 +257,18 @@ const BASE = [
    {t:'Ola kjøpte potetgull og brus.'},
    {t:'Vi så sel og hval fra båten.'}
   ]},
-{ name:'Lille «men»', cat:'«Men»', type:'comma', flavor:'',
-  rule:{ text:'Foran «men» står det <b>alltid</b> komma.',
-    ex:[{ok:1,h:'Jeg er sulten<b>,</b> men maten er ikke ferdig.'},{ok:0,h:'Jeg er sulten <b class="x">men</b> maten er ikke ferdig.'}] },
+{ name:'Bare «men»', cat:'«Men»', type:'comma', flavor:'',
+  pre:[
+    '<div class="kicker">Lærerunde · utgave 2</div><h2 class="hl">Fem små ord som binder</h2>' +
+    '<div class="box"><p class="measure" style="margin-top:0">Noen små ord binder sammen to deler av en setning. Husk dem:</p>' +
+    '<p class="phrase" style="margin:8px 0"><b>OG · MEN · ELLER · FOR · SÅ</b></p>' +
+    '<p class="measure">Foran noen av dem skal det stå komma. Vi tar dem litt etter litt. Først ut er den enkleste: <b>men</b>.</p></div>'
+  ],
+  rule:{ text:'Foran «men» står det <b>alltid</b> komma. Alltid, uten unntak!',
+    ex:[{ok:1,h:'Jeg er sulten<b>,</b> men maten er ikke ferdig.'},{ok:0,h:'Jeg er sulten <b class="x">men</b> maten er ikke ferdig.'}],
+    tip:'Se etter ordet «men». Sett komma rett foran.' },
   how:'Klikk i luken etter et ord for å sette komma.',
-  recap:'Komma foran «men», alltid.',
+  recap:'Komma foran «men», alltid. Huskeregel: OG · MEN · ELLER · FOR · SÅ.',
   whyYes:'Alltid komma foran «men».',
   whyNo:'',
   items:[
@@ -274,10 +281,10 @@ const BASE = [
    {t:'Solen skinte, men det var kaldt.'},
    {t:'Katten sov hele dagen, men om natten var den våken.'},
    {t:'Alle var i godt humør, men ingen turte å si det.'},
-   {t:'Vi kjøpte brød, ost og skinke, men glemte melka.', why:'Komma i listen (ikke foran «og») og foran «men».'}
+   {t:'Hunden var liten, men den bjeffet høyt.'}
   ]},
-{ name:'Hei, du!', cat:'Hei og navn', type:'comma', flavor:'',
-  rule:{ text:'Sett komma etter <b>ja, nei og hei</b>. Sett også komma rundt navnet på den du snakker til.',
+{ name:'Snakk til noen', cat:'Hei og navn', type:'comma', flavor:'',
+  rule:{ text:'Snakker du <i>til</i> noen? Da får navnet komma: <b>Kom hit, Sara!</b> Det samme gjelder «hei», «ja» og «nei» først i setningen.',
     ex:[{ok:1,h:'Hei<b>,</b> Ola!'},{ok:1,h:'Du<b>,</b> Emil<b>,</b> kan du hjelpe meg?'},{ok:0,h:'Kom hit <b class="x">Sara</b>!'}] },
   how:'Klikk i luken etter et ord for å sette komma.',
   recap:'Komma etter «ja», «nei» og «hei», og rundt navnet på den du snakker til.',
@@ -296,13 +303,13 @@ const BASE = [
    {t:'Heisann, hvordan går det med deg?'},
    {t:'Hvor er du, Ida?'}
   ]},
-{ name:'Komma mellom helsetninger', cat:'To helsetninger', type:'comma', flavor:'',
-  rule:{ text:'En <b>helsetning</b> kan stå alene og har et <b>subjekt</b> (den som gjør noe). Er det <b>to</b> helsetninger med <b>og, eller</b> eller <b>for</b> imellom, setter du komma foran. Er det bare én som gjør alt, blir det ikke komma.',
-    ex:[{ok:1,h:'Mamma lager mat<b>,</b> og pappa dekker bordet.'},{ok:1,h:'Mamma lager mat og dekker bordet. <small>(bare mamma, ingen komma)</small>'}],
+{ name:'Og, eller, for og så', cat:'Og, eller, for, så', type:'comma', flavor:'',
+  rule:{ text:'Nå tar vi resten av de fem små ordene: <b>og, eller, for</b> og <b>så</b>. Spør deg selv: <b>Kan begge delene stå alene som hele setninger?</b> Da skal det være komma foran ordet. Er det bare én hel setning, blir det ikke komma.',
+    ex:[{ok:1,h:'Mamma lager mat<b>,</b> og pappa dekker bordet.'},{ok:1,h:'Det regnet<b>,</b> så vi ble hjemme.'},{ok:1,h:'Mamma lager mat og dekker bordet. <small>(bare mamma gjør noe, ingen komma)</small>'}],
     tip:'Test: Er det to som gjør noe? Da skal det være komma.' },
   how:'Klikk i luken etter et ord for å sette komma. Ingen komma? Send inn som den er.',
-  recap:'Komma foran «og», «eller» og «for» når begge delene kan stå alene (to som gjør noe). Bare én som gjør alt: ingen komma.',
-  whyYes:'To helsetninger, hver med sin som gjør noe: komma foran «og», «eller» og «for».',
+  recap:'Komma foran «og», «eller», «for» og «så» når begge delene kan stå alene (to som gjør noe). Bare én som gjør alt: ingen komma.',
+  whyYes:'To hele setninger, hver med sin som gjør noe: komma foran «og», «eller», «for» og «så».',
   whyNo:'Det er den samme som gjør begge tingene. Da er det bare én helsetning, og ingen komma.',
   items:[
    {t:'Mamma lager middag, og pappa dekker bordet.'},
@@ -316,10 +323,14 @@ const BASE = [
    {t:'Jeg tar bussen, eller jeg går hjem.'},
    {t:'Hun smilte og vinket til oss.'},
    {t:'Elevene leste, og læreren gikk rundt i klasserommet.'},
-   {t:'Jeg gleder meg til ferien, for da skal vi til Bodø.'}
+   {t:'Jeg gleder meg til ferien, for da skal vi til Bodø.'},
+   {t:'Det regnet, så vi ble hjemme.'},
+   {t:'Jeg var trøtt, så jeg la meg tidlig.'},
+   {t:'Vi var sultne, så vi spiste opp alt.'},
+   {t:'Ida smilte, så alle ble glade.'}
   ]},
 { name:'Komma etter leddsetning', cat:'Leddsetning først', type:'comma', flavor:'',
-  rule:{ text:'En <b>leddsetning</b> kan ikke stå alene (den starter ofte med <i>når, hvis, fordi</i>). Starter setningen med en leddsetning, setter du komma der den slutter. Står leddsetningen sist, blir det ikke komma.',
+  rule:{ text:'En <b>leddsetning</b> henger i lufta (den starter ofte med <i>når, hvis, fordi</i>). Starter setningen med en leddsetning, setter du komma der den slutter. Står leddsetningen sist, blir det ikke komma.',
     ex:[{ok:1,h:'Hvis det regner<b>,</b> blir vi hjemme.'},{ok:1,h:'Vi blir hjemme hvis det regner. <small>(leddsetning sist)</small>'}],
     tip:'Etter leddsetningen kommer en del som kan stå alene. Sett komma mellom dem.' },
   how:'Klikk i luken etter et ord for å sette komma. Ingen komma? Send inn som den er.',
@@ -380,8 +391,8 @@ const BASE = [
    {t:'Det er mange som liker fisk.'},
    {t:'Ola, som er ti år, elsker å fiske.', why:'Ola er et navn, så «som er ti år» er en ekstra opplysning: komma på begge sider.'}
   ]},
-{ name:'Særskrivingsjakten', cat:'Særskriving', type:'join', flavor:'«Ordene i trykkeriet har blitt for ensomme,» sukker utgiveren.',
-  rule:{ text:'Når to ord blir <b>ett nytt ord</b>, skriver du dem <b>sammen</b>: <i>fiskebåt</i>, ikke «fiske båt». Et ord som bare beskriver (<i>rød, ny, lang</i>) står for seg selv: <i>rød bil</i>. Navn står også for seg selv: <i>Værøy skole</i>.',
+{ name:'Ord som hører sammen', cat:'Særskriving', type:'join', flavor:'«Ordene i trykkeriet har blitt for ensomme,» sukker utgiveren.',
+  rule:{ text:'Dette heter <b>særskriving</b>: når ett ord blir skrevet som to. Når to ord blir <b>ett nytt ord</b>, skriver du dem <b>sammen</b>: <i>fiskebåt</i>, ikke «fiske båt». Et ord som bare beskriver (<i>rød, ny, lang</i>) står for seg selv: <i>rød bil</i>. Navn står også for seg selv: <i>Værøy skole</i>.',
     ex:[{ok:1,h:'en fiskebåt'},{ok:0,h:'en <b class="x">fiske båt</b>'},{ok:1,h:'en rød bil'}],
     tip:'Spør deg selv: er det en ny slags ting? En fiskebåt er en slags båt. En rød bil er bare en bil som er rød.' },
   how:'Klikk i luken mellom to ord som skal skrives sammen. Skal alt stå hver for seg, sender du inn som den er.',
@@ -403,26 +414,37 @@ const BASE = [
    {t:'Gutten spilte fotball i skole+gården.'},
    {t:'Gamle Per har en rød bil.', why:'«Gamle Per» er et navn, og «rød» beskriver bilen. Alt står hver for seg.'}
   ]},
-{ name:'Andre tegn', cat:'Andre tegn', type:'mc', flavor:'«Det finnes faktisk andre tegn enn komma,» sier utgiveren.',
+{ name:'Spørsmål, utrop og kolon', cat:'? ! og :', type:'mc', flavor:'«Det finnes faktisk andre tegn enn komma,» sier utgiveren.',
   rule:{ bullets:[
       '<b>?</b> når noen spør om noe. Men «Hun spurte om …» får punktum.',
-      '<b>!</b> når noen roper eller utbryter noe.',
-      '<b>:</b> foran en liste, når det som står før er en hel setning.',
-      'Når noen sier noe: «Jeg kommer,» sa Ola. <small>(komma inni gåseøynene, liten bokstav på «sa»)</small>',
+      '<b>!</b> når noen roper eller advarer.',
+      '<b>:</b> (kolon) foran en liste, når det som står før er en hel setning.',
+      '<b>Stor bokstav</b> når en ny setning begynner.' ] },
+  how:'Trykk på alternativet som er riktig skrevet.',
+  recap:'? etter spørsmål · ! på utrop · : før en liste · stor bokstav i ny setning',
+  items:[
+   {q:'Hvilken setning er riktig?', o:['Hvor mange torsk fikk du?','Hvor mange torsk fikk du.','Hvor mange torsk fikk du!'], why:'Når noen spør, bruker vi spørsmålstegn.'},
+   {q:'Hvilken setning er riktig?', o:['Hva heter du?','Hva heter du.','Hva heter du,'], why:'Et spørsmål får spørsmålstegn.'},
+   {q:'Hvilken setning er riktig?', o:['Hun spurte om jeg ville bli med.','Hun spurte om jeg ville bli med?','Hun spurte om jeg ville bli med!'], why:'«Hun spurte om …» gjengir bare et spørsmål. Da blir det punktum.'},
+   {q:'Du roper en advarsel. Hvilken setning er riktig?', o:['Pass opp for bilen!','Pass opp for bilen?','Pass opp for bilen,'], why:'Når noen roper eller advarer, bruker vi utropstegn.'},
+   {q:'Hvilken setning er riktig?', o:['Du trenger tre ting til turen: lue, votter og skjerf.','Du trenger tre ting til turen; lue, votter og skjerf.','Du trenger tre ting til turen. lue, votter og skjerf.'], why:'Kolon (:) står foran en liste, når det som står før er en hel setning.'},
+   {q:'Hvilken setning er riktig?', o:['Vi kjøpte tre ting: brød, ost og melk.','Vi kjøpte tre ting. brød, ost og melk.','Vi kjøpte tre ting, brød: ost og melk.'], why:'Kolon (:) står foran listen, når det som står før er en hel setning.'},
+   {q:'Hvilken setning har riktig stor bokstav?', o:['Han kom hjem. Så spiste han middag.','Han kom hjem. så spiste han middag.','han kom hjem. Så spiste han middag.'], why:'En ny setning starter med stor bokstav.'}
+  ]},
+{ name:'Replikker, apostrof og bindestrek', cat:'Replikk og apostrof', type:'mc', flavor:'',
+  rule:{ bullets:[
+      'Når noen sier noe (en <b>replikk</b>): «Jeg kommer,» sa Ola. <small>(komma inni gåseøynene, liten bokstav på «sa»)</small>',
       'Navn som slutter på s: <i>Lars’ bil</i>. Ellers bare -s: <i>Olas sykkel</i>.',
       'Tall og ord: <i>5-åring</i>.' ] },
   how:'Trykk på alternativet som er riktig skrevet.',
-  recap:'? etter spørsmål · ! på utrop · : før en liste · «Jeg kommer,» sa Ola. · Lars’ bil og Olas sykkel · 5-åring',
+  recap:'«Jeg kommer,» sa Ola. · Lars’ bil og Olas sykkel · 5-åring',
   items:[
-   {q:'Hvilken setning er riktig?', o:['Hvor mange torsk fikk du?','Hvor mange torsk fikk du.','Hvor mange torsk fikk du!'], why:'Når noen spør, bruker vi spørsmålstegn.'},
    {q:'Hvilken setning er riktig skrevet?', o:['«Stopp!» ropte vakta.','«Stopp!», ropte vakta.','«Stopp.» ropte vakta.'], why:'Etter utropstegn kommer det ikke komma, og «ropte» får liten bokstav.'},
-   {q:'Hvilken setning er riktig?', o:['Du trenger tre ting til turen: lue, votter og skjerf.','Du trenger tre ting til turen; lue, votter og skjerf.','Du trenger tre ting til turen. lue, votter og skjerf.'], why:'Kolon (:) står foran en liste, når det som står før er en hel setning.'},
    {q:'Hvilken setning er riktig?', o:['«Jeg kommer snart,» sa Ola.','«Jeg kommer snart.» sa Ola.','«Jeg kommer snart» sa Ola.'], why:'Komma står inni gåseøynene, og «sa» får liten bokstav.'},
-   {q:'Hvilken setning er riktig?', o:['Hun spurte om jeg ville bli med.','Hun spurte om jeg ville bli med?','Hun spurte om jeg ville bli med!'], why:'«Hun spurte om …» gjengir bare et spørsmål. Da blir det punktum.'},
    {q:'Hvilken setning er riktig?', o:['«Hvor skal du?» ropte hun.','«Hvor skal du,» ropte hun.','«Hvor skal du.» ropte hun.'], why:'Spørsmålstegnet blir stående, uten komma, og «ropte» får liten bokstav.'},
    {q:'Hvilken skrivemåte er riktig?', o:['Lars’ bil','Lars bil','Lars’s bil'], why:'Navn som slutter på s får bare en apostrof: Lars’ bil.'},
+   {q:'Hvilken skrivemåte er riktig?', o:['Jonas’ sykkel','Jonas sykkel','Jonas’s sykkel'], why:'Navn som slutter på s får bare en apostrof: Jonas’ sykkel.'},
    {q:'Hvilken skrivemåte er riktig?', o:['Olas sykkel','Ola’s sykkel','Olas’ sykkel'], why:'Ellers får navnet bare -s, uten apostrof: Olas sykkel.'},
-   {q:'Hvilken setning har riktig stor bokstav?', o:['Han kom hjem. Så spiste han middag.','Han kom hjem. så spiste han middag.','han kom hjem. Så spiste han middag.'], why:'Ny setning starter med stor bokstav.'},
    {q:'Hvilken skrivemåte er riktig?', o:['en 5-åring','en 5 åring','en 5åring'], why:'Tall og ord skrives sammen med bindestrek: 5-åring.'}
   ]},
 { name:'Liv eller død', cat:'Mening', type:'mc', flavor:'«Siste utgave,» hvisker utgiveren. «Ett tegn kan avgjøre hvem som blir spist.»',
@@ -439,13 +461,20 @@ const BASE = [
 ];
 
 /* ---- Gjenkjenningsutgaver (ingen komma ennå) ---- */
-const REC_LS = { name:'Kjenn igjen leddsetninger', cat:'Leddsetninger', type:'mc', fixed:true, flavor:'',
-  lead:'Kan dette stå alene som en setning?',
-  o:['Leddsetning (kan ikke stå alene)','Helsetning (kan stå alene)'],
-  rule:{ text:'En <b>leddsetning</b> kan <b>ikke</b> stå alene, for den gir ikke mening på egen hånd. Den starter ofte med småord som <i>når, hvis, fordi, selv om, mens, da, siden, etter at</i>. En <b>helsetning</b> kan stå alene.',
+const REC_LS = { name:'Kan det stå alene?', cat:'Leddsetninger', type:'mc', fixed:true, flavor:'',
+  pre:[
+    '<div class="kicker">Lærerunde · utgave 3</div><h2 class="hl">Hva er en hel setning?</h2>' +
+    '<div class="box"><p class="measure" style="margin-top:0">Før du kan sette komma mellom setninger, må du vite hva en hel setning er. Tenk på det slik:</p>' +
+    '<div class="ex nu"><span class="mk">▸</span><span><b>Ferdig:</b> «Ola spiser fisk.» <small>Du kan sette punktum.</small></span></div>' +
+    '<div class="ex nu"><span class="mk">▸</span><span><b>Henger i lufta:</b> «Når Ola spiser fisk» <small>Du venter på mer.</small></span></div>' +
+    '<p class="measure">Det som er ferdig, heter en <b>helsetning</b>. Det som henger i lufta, heter en <b>leddsetning</b>.</p></div>'
+  ],
+  lead:'Er dette ferdig, eller henger det i lufta?',
+  o:['Leddsetning (henger i lufta)','Helsetning (ferdig, kan stå alene)'],
+  rule:{ text:'En <b>helsetning</b> er ferdig: du kan sette punktum. En <b>leddsetning</b> henger i lufta: du venter på mer. Den starter ofte med småord som <i>når, hvis, fordi, selv om, mens, da, siden, etter at</i>.',
     ex:[{ok:2,h:'«Når sola går ned» <small>kan ikke stå alene: leddsetning</small>'},{ok:2,h:'«Sola går ned» <small>kan stå alene: helsetning</small>'}] },
   how:'Trykk på riktig alternativ.',
-  recap:'Leddsetning: kan ikke stå alene (når, hvis, fordi …). Helsetning: kan stå alene.',
+  recap:'Helsetning: ferdig, kan stå alene. Leddsetning: henger i lufta (når, hvis, fordi …).',
   items:[
    {q:'Når sola går ned', c:0, why:'Starter med «når» og gir ikke mening alene: leddsetning.'},
    {q:'Hvis det regner', c:0, why:'Starter med «hvis» og gir ikke mening alene: leddsetning.'},
@@ -462,8 +491,8 @@ const REC_LS = { name:'Kjenn igjen leddsetninger', cat:'Leddsetninger', type:'mc
    {q:'Det ble mørkt', c:1, why:'En hel tanke som kan stå alene: helsetning.'},
    {q:'Vi hadde spist', c:1, why:'En hel tanke som kan stå alene: helsetning.'}
   ]};
-const REC_HS = { name:'Kjenn igjen helsetninger', cat:'Helsetninger', type:'mc', fixed:true, flavor:'',
-  lead:'Hvor mange helsetninger er det her?',
+const REC_HS = { name:'Hvor mange hele setninger?', cat:'Helsetninger', type:'mc', fixed:true, flavor:'',
+  lead:'Hvor mange hele setninger er det her?',
   o:['Én helsetning','To helsetninger'],
   rule:{ text:'En <b>helsetning</b> har et <b>subjekt</b> (den som gjør noe) og et verb (det som blir gjort). Finn den eller dem som gjør noe. Én som gjør noe betyr én helsetning. To som gjør noe betyr to helsetninger.',
     ex:[{ok:2,h:'Mamma lager mat og dekker bordet. <small>bare mamma: én</small>'},{ok:2,h:'Mamma lager mat og pappa dekker bordet. <small>mamma og pappa: to</small>'}] },
@@ -484,9 +513,8 @@ const REC_HS = { name:'Kjenn igjen helsetninger', cat:'Helsetninger', type:'mc',
    {q:'Katten sov og drømte om fisk.', c:0, why:'Bare katten gjør begge tingene. Én helsetning.'}
   ]};
 
-/* Rekkefølge: komma først, så gjenkjenning, så komma mellom setninger */
-const LEVELS = [BASE[0], BASE[1], BASE[2], REC_LS, REC_HS, BASE[4], BASE[3], BASE[5], BASE[6], BASE[7], BASE[8], BASE[9]];
-const IDX_INTRO = 9;  // fra og med denne utgaven vises en introside
+/* Rekkefølge: lister, «men», hele setninger, og/eller/for/så, leddsetning, som, snakk til noen, ekstra opplysninger, særskriving, tegn */
+const LEVELS = [BASE[0], BASE[1], REC_LS, REC_HS, BASE[3], BASE[4], BASE[6], BASE[2], BASE[5], BASE[7], BASE[8], BASE[9], BASE[10]];
 
 /* ============================================================
    Hjelpere
@@ -537,7 +565,7 @@ function pickItems(lv){
 
 /* ---- tilstand ---- */
 const T = {
-  score: 0, bestStreak: 0, teacher: false, learnB: false, learnC: false,
+  score: 0, bestStreak: 0, teacher: false,
   seen: LEVELS.map(() => false),
   passed: LEVELS.map(() => false), played: LEVELS.map(() => false),
   right: LEVELS.map(() => 0), total: LEVELS.map(() => 0)
@@ -589,64 +617,37 @@ function startLearnA(){
     '<div class="kicker">Gjennomgang</div><h2 class="hl">Ett komma kan redde Ola</h2>' +
     '<div class="box"><div class="ex ok"><span class="mk">✓</span><span>La oss spise<b>,</b> Ola!</span></div>' +
     '<div class="ex no"><span class="mk">✗</span><span>La oss spise Ola!</span></div></div>' +
-    '<p class="measure">Komma er avisas minste ansatte og den som får mest skyld. Først går vi gjennom reglene, så får du jobben som redaktør. Lønn: ett komma i måneden.</p>',
+    '<p class="measure">Komma er et lite tegn som deler opp en setning. Det hjelper den som leser å forstå hva som menes.</p>',
     '<div class="kicker">Gjennomgang</div><h2 class="hl">Slik fungerer jobben</h2>' +
-    '<div class="box"><ul><li><b>Klikk i luken</b> etter et ord for å sette komma.</li>' +
+    '<div class="box"><ul><li>Du får en setning uten komma. <b>Klikk i luken</b> etter et ord for å sette komma.</li>' +
     '<li>Trykk <b>«Send til trykken»</b> når du er ferdig.</li>' +
-    '<li>Hver <b>utgave</b> er en runde med flere <b>saker</b> (oppgaver).</li>' +
+    '<li>Hver <b>utgave</b> er en runde med flere <b>saker</b> (oppgaver). Før hver utgave får du en lærerunde uten poeng.</li>' +
     '<li>Riktig svar gir <b>poeng</b>. Feil svar koster en rød blyant <span style="color:var(--red)">✎</span>. Du har tre blyanter i hver utgave.</li></ul></div>' +
-    '<p class="hint">Du kan åpne «Regler» når som helst underveis.</p>',
+    '<p class="hint">Du kan åpne «Regler» når som helst underveis. Ingen fare: du begynner helt enkelt.</p>',
     '<div class="kicker">Gjennomgang · første regel</div><h2 class="hl">' + LEVELS[0].name + '</h2><div class="box">' + ruleHTML(0) + '</div>'
   ];
   pager({ badge:'Gjennomgang (ingen poeng)', pages, doneLabel:'Start jobben →', onDone: () => { T.seen[0] = true; startLevel(0); } });
 }
-/* Lærerunde 1: kjenn igjen leddsetning og helsetning (ingen poeng) */
-function startLearnB(){
-  const pages = [1,2].map((i, n) =>
-    '<div class="kicker">Lærerunde · del 1 av 2 · regel ' + (n + 1) + ' av 2</div><h2 class="hl">' + LEVELS[i].name + '</h2><div class="box">' + ruleHTML(i) + '</div>').concat([
-    '<div class="kicker">Lærerunde · del 1 av 2</div><h2 class="hl">Leddsetning eller helsetning?</h2>' +
-    '<div class="box"><p class="measure" style="margin-top:0">Før du kan sette komma mellom setninger, må du se hva slags setninger du har. Spør deg selv:</p>' +
-    '<div class="ex nu"><span class="mk">▸</span><span><b>Kan det stå alene?</b> Da er det en <b>helsetning</b>. <small>Sola går ned.</small></span></div>' +
-    '<div class="ex nu"><span class="mk">▸</span><span><b>Kan det ikke stå alene?</b> Da er det en <b>leddsetning</b>. <small>Når sola går ned</small></span></div></div>',
-    '<div class="kicker">Lærerunde · del 1 av 2</div><h2 class="hl">Småord som starter leddsetninger</h2>' +
-    '<div class="box"><p class="measure" style="margin-top:0">Disse småordene gjør at setningen ikke kan stå alene:</p>' +
-    '<p class="phrase" style="margin:6px 0"><i>når · hvis · fordi · selv om · mens · da · siden · etter at</i></p>' +
-    '<div class="ex nu"><span class="mk">▸</span><span>«Fordi han var sliten» <small>mangler noe: leddsetning</small></span></div>' +
-    '<div class="ex nu"><span class="mk">▸</span><span>«Han var sliten» <small>hel tanke: helsetning</small></span></div></div>',
-    '<div class="kicker">Lærerunde · del 1 av 2</div><h2 class="hl">Så mange helsetninger er det</h2>' +
-    '<div class="box"><p class="measure" style="margin-top:0">Finn <b>subjektet</b>, altså den som gjør noe. Én som gjør noe betyr én helsetning. To som gjør noe betyr to helsetninger.</p>' +
-    '<div class="ex nu"><span class="mk">▸</span><span>Mamma lager mat og dekker bordet. <small>bare mamma: én</small></span></div>' +
-    '<div class="ex nu"><span class="mk">▸</span><span>Mamma lager mat og pappa dekker bordet. <small>mamma og pappa: to</small></span></div></div>' +
-    '<p class="hint">Etter reglene om «men» og «hei» får du øve på å kjenne igjen setningene. Komma mellom setninger kommer senere.</p>'
-  ]);
-  pager({ badge:'Lærerunde (ingen poeng)', pages, doneLabel:'Til jobben →', onDone: () => { T.learnB = true; [1,2,3,4].forEach(i => T.seen[i] = true); startLevel(1); } });
-}
-/* Lærerunde 2: komma mellom setninger og andre kommaregler (ingen poeng) */
-function startLearnC(){
-  const idx = [5,6,7,8];
-  const pages = idx.map((i, n) =>
-    '<div class="kicker">Lærerunde · del 2 av 2 · regel ' + (n + 1) + ' av ' + idx.length + '</div><h2 class="hl">' + LEVELS[i].name + '</h2><div class="box">' + ruleHTML(i) + '</div>');
-  pager({ badge:'Lærerunde (ingen poeng)', pages, doneLabel:'Til jobben →', onDone: () => { T.learnC = true; idx.forEach(i => T.seen[i] = true); startLevel(5); } });
-}
-function renderIntro(){
-  const lv = LEVELS[G.lv];
-  const page = '<div class="kicker">Utgave ' + (G.lv + 1) + ' av ' + LEVELS.length + ' · ' + RANKS[rankIdx()] + '</div><h2 class="hl">' + lv.name + '</h2>' +
+/* Hver utgave har en kort lærerunde uten poeng før oppgavene */
+function startIntro(i){
+  const lv = LEVELS[i];
+  const rulePage = '<div class="kicker">Utgave ' + (i + 1) + ' av ' + LEVELS.length + '</div><h2 class="hl">' + lv.name + '</h2>' +
     (lv.flavor ? '<p class="flavor">' + lv.flavor + '</p>' : '') +
-    '<div class="box"><div class="boxhead">Regel</div>' + ruleHTML(G.lv) + '</div><p class="hint">' + lv.how + '</p>';
-  pager({ badge:null, pages:[page], doneLabel:'Til redaksjonen →', onDone: nextQuestion });
+    '<div class="box"><div class="boxhead">Regel</div>' + ruleHTML(i) + '</div><p class="hint">' + lv.how + '</p>';
+  const pages = (lv.pre || []).concat([rulePage]);
+  pager({ badge:'Lærerunde (ingen poeng)', pages, doneLabel:'Start utgaven →', onDone: () => { T.seen[i] = true; startLevel(i); } });
 }
 
 /* ---- gå til riktig sted ---- */
 function goLevel(i){
   if (i === 0 && !T.seen[0]) return startLearnA();
-  if (i === 1 && !T.learnB) return startLearnB();
-  if (i === 5 && !T.learnC) return startLearnC();
+  if (!T.seen[i]) return startIntro(i);
   startLevel(i);
 }
 function startLevel(i){
   G = { lv: i, queue: pickItems(LEVELS[i]), i: 0, lives: MAXLIVES, lvlScore: 0, streak: 0, right: 0, answered: false, cur: null };
   T.seen[i] = true;
-  if (i >= IDX_INTRO) renderIntro(); else nextQuestion();
+  nextQuestion();
 }
 
 /* ============================================================
@@ -728,14 +729,10 @@ function renderFront(){
     const j = el('div','jump');
     const add = (label, fn) => { const b = el('button','btn ghost', label); b.onclick = fn; j.appendChild(b); };
     add('Gjennomgang', startLearnA);
-    add('Lærerunde 1', startLearnB);
-    add('Lærerunde 2', startLearnC);
     add('Regler', openRules);
     LEVELS.forEach((lv, i) => add((i + 1) + '. ' + lv.name, () => {
-      for (let k = 0; k <= Math.min(i, IDX_INTRO - 1); k++) T.seen[k] = true;
-      if (i >= 1) T.learnB = true;
-      if (i >= 5) T.learnC = true;
-      startLevel(i);
+      for (let k = 0; k < i; k++) T.seen[k] = true;
+      goLevel(i);
     }));
     box.appendChild(j);
     const lock = el('button','btn ghost','Lås menyen');
